@@ -79,7 +79,7 @@ ofceweb::check_registry(".")
 
 ## La collecte de la base
 
-Le workflow **Collecte de la base** (onglet **Actions**) construit la base des contenus à partir de tout le journal et la publie à <https://www.ofce.fr/data/contents.json>. Il se lance :
+Le workflow **Collecte de la base** (onglet **Actions**) construit la base des contenus à partir de tout le journal et la publie sur le FTP, à l'adresse publique donnée par la variable `CONTENTS_URL` (voir « Réglages »). Cette adresse ne répond qu'après le premier passage réussi. Il se lance :
 
 - à chaque push sur `main` qui modifie `registry/` : une déclaration entre dans la base quelques minutes après son commit (une pull request ne lance pas la collecte, sa fusion oui) ;
 - chaque jour à 06:00 UTC, après le rendu du blog : les nouveaux billets du blog entrent dans la base sans nouvelle déclaration ;
