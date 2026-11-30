@@ -79,11 +79,16 @@ jobs:
             -T contents.json "ftp://$FTP_SERVER/$FTP_DATA_DIR/contents.json.tmp" \
             -Q "-RNFR contents.json.tmp" -Q "-RNTO contents.json"
 
-      # Relit la base à son adresse publique : détecte un FTP_DATA_DIR qui ne
-      # correspond pas à CONTENTS_URL.
+      # Télécharge la base à son adresse publique, sans cache, et la compare
+      # octet par octet au fichier envoyé : un FTP_DATA_DIR qui ne correspond
+      # pas à CONTENTS_URL laisserait en ligne une ancienne base.
       - name: Vérifier la base en ligne
         env:
           CONTENTS_URL: ${{ vars.CONTENTS_URL }}
         run: |
-          curl --fail --show-error --silent "$CONTENTS_URL" \
-            | python3 -c 'import json, sys; print(len(json.load(sys.stdin)), "enregistrements en ligne")'
+          curl --fail --show-error --silent -o online.json "$CONTENTS_URL?run=$GITHUB_RUN_ID"
+          if ! cmp -s online.json contents.json; then
+            echo "::error::La base servie à $CONTENTS_URL n'est pas celle qui vient d'être envoyée. Vérifiez que FTP_DATA_DIR correspond à CONTENTS_URL."
+            exit 1
+          fi
+          python3 -c 'import json; print(len(json.load(open("online.json"))), "enregistrements en ligne")'

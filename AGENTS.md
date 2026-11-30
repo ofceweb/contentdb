@@ -6,7 +6,7 @@
 
 - `registry/{annee}/{id}.json`: one declaration per content. `{annee}` is the year of first publication and never changes.
 - `.github/workflows/check-registry.yml`: on every push and pull request, lists files deleted from `registry/` (`git diff --no-renames --diff-filter=D`) and calls `ofceweb::check_registry_ci()`.
-- `.github/workflows/collect.yml`: on a push to `main` touching `registry/`, daily at 06:00 UTC and on `workflow_dispatch` (no input), one run at a time (`concurrency`, no cancel). Calls `ofceweb::collect_contents_ci()` with the online base (`vars.CONTENTS_URL`) as previous base, then uploads `contents.json` with `curl` under a temporary name renamed afterwards (secrets `FTP_SERVER`/`FTP_USERNAME`/`FTP_PASSWORD`, `vars.FTP_DATA_DIR`), then re-reads the public URL. Full collection on every run: no `collector-state.json`.
+- `.github/workflows/collect.yml`: on a push to `main` touching `registry/`, daily at 06:00 UTC and on `workflow_dispatch` (no input), one run at a time (`concurrency`, no cancel). Calls `ofceweb::collect_contents_ci()` with the online base (`vars.CONTENTS_URL`) as previous base, then uploads `contents.json` with `curl` under a temporary name renamed afterwards (secrets `FTP_SERVER`/`FTP_USERNAME`/`FTP_PASSWORD`, `vars.FTP_DATA_DIR`), then downloads the public URL (cache-busting `?run=`) and checks with `cmp` that it serves the uploaded file. Full collection on every run: no `collector-state.json`.
 - Never committed here: the aggregated base `contents.json` (published on the FTP server by the collection).
 
 ## Rules
