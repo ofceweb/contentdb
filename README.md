@@ -76,3 +76,43 @@ Pour lancer le contrôle en local, depuis un clone du dépôt :
 ```r
 ofceweb::check_registry(".")
 ```
+
+## La collecte de la base
+
+Le workflow **Collecte de la base** (onglet **Actions**) construit la base des contenus à partir de tout le journal et la publie sur le FTP, à l'adresse publique donnée par la variable `CONTENTS_URL` (voir « Réglages »). Cette adresse ne répond qu'après le premier passage réussi. Il se lance :
+
+- à chaque push sur `main` qui modifie `registry/` : une déclaration entre dans la base quelques minutes après son commit (une pull request ne lance pas la collecte, sa fusion oui) ;
+- chaque jour à 06:00 UTC, après le rendu du blog : les nouveaux billets du blog entrent dans la base sans nouvelle déclaration ;
+- à la demande, par le bouton **Run workflow** du workflow, sans rien saisir.
+
+Chaque passage relit tout le journal et retélécharge tous les manifestes. Un passage réussi remet donc toute la base à jour : il rattrape un passage manqué ou échoué. Deux passages ne tournent jamais en même temps.
+
+### Lire le résultat d'un passage
+
+Le journal de l'étape « Collecter la base » donne le nombre d'enregistrements et la liste des anomalies : manifeste injoignable ou invalide, déclaration refusée, doublon, `parent` qui ne désigne aucun contenu. Une anomalie ne fait pas échouer le passage : un contenu dont le manifeste ne répond pas garde son enregistrement de la base en ligne, ou en est absent s'il n'y était pas.
+
+Un passage échoue (croix rouge, e-mail de GitHub) seulement quand la base n'a pas pu être publiée. La base en ligne reste alors inchangée, et le passage suivant reprend tout.
+
+### Débloquer la collecte quand la base en ligne est corrompue
+
+Chaque passage part de la base en ligne. Si elle ne répond pas ou n'est pas lisible, le passage refuse de publier, pour ne pas perdre les enregistrements qu'il aurait repris. Si la base en ligne est réellement abîmée, tous les passages échouent avec le message « Base en ligne illisible ». Pour débloquer, supprimez `contents.json` du dossier `data/` sur le FTP, puis relancez le workflow avec **Run workflow** : il reconstruit la base sans base précédente.
+
+### Réactiver la collecte quotidienne
+
+GitHub désactive la collecte quotidienne d'un dépôt public qui n'a reçu aucun commit depuis 60 jours. Les collectes au push et à la demande continuent de fonctionner. Pour réactiver la collecte quotidienne : onglet **Actions**, workflow **Collecte de la base**, bouton **Enable workflow**.
+
+### Réglages
+
+Le workflow lit ses accès dans les réglages du dépôt (**Settings → Secrets and variables → Actions**), jamais dans un fichier :
+
+- secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` : le compte FTP ;
+- variable `FTP_DATA_DIR` : le dossier de la base, vu depuis la racine du compte FTP, sans `/` au début ni à la fin ;
+- variable `CONTENTS_URL` : l'adresse publique de la base.
+
+Pour lancer la même collecte en local, depuis un clone du dépôt :
+
+```r
+res <- ofceweb::collect_contents(".", previous = "contents.json")
+res
+ofceweb::write_contents(res, "contents.json")
+```

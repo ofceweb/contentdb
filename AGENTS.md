@@ -1,18 +1,20 @@
 # AGENTS.md
 
-`contentdb` is the declaration log of the content database (OFCE, CEPII, IFE). It holds data and one workflow, and **no logic**: the checks live in the R package `ofceweb` (`R/check_registry.R`, schema `inst/schema/declaration-1.0.json`). See `README.md` for the declaration format, in French.
+`contentdb` is the declaration log of the content database (OFCE, CEPII, IFE). It holds data and two workflows, and **no logic**: the checks and the collection live in the R package `ofceweb` (`R/check_registry.R`, `R/collect_contents.R`, schema `inst/schema/declaration-1.0.json`). See `README.md` for the declaration format, in French.
 
 ## Where things live
 
 - `registry/{annee}/{id}.json`: one declaration per content. `{annee}` is the year of first publication and never changes.
 - `.github/workflows/check-registry.yml`: on every push and pull request, lists files deleted from `registry/` (`git diff --no-renames --diff-filter=D`) and calls `ofceweb::check_registry_ci()`.
-- Never committed here: the aggregated base `contents.json` and `collector-state.json` (published on the FTP server by the collection).
+- `.github/workflows/collect.yml`: on a push to `main` touching `registry/`, daily at 06:00 UTC and on `workflow_dispatch` (no input), one run at a time (`concurrency`, no cancel). Calls `ofceweb::collect_contents_ci()` with the online base (`vars.CONTENTS_URL`) as previous base, then uploads `contents.json` with `curl` under a temporary name renamed afterwards (secrets `FTP_SERVER`/`FTP_USERNAME`/`FTP_PASSWORD`, `vars.FTP_DATA_DIR`), then downloads the public URL (cache-busting `?run=`) and checks with `cmp` that it serves the uploaded file. Full collection on every run: no `collector-state.json`.
+- Never committed here: the aggregated base `contents.json` (published on the FTP server by the collection).
 
 ## Rules
 
 - A file in `registry/` is never deleted or moved. A new declaration of the same content edits its file (`status`, `declared_at`, `declared_by`, or `manifest_url` for a new version); Git history is the log.
 - A direct push to `main` is allowed: the check runs after the fact and a bad declaration is fixed by a new commit. GitHub cannot reject a push based on a workflow.
 - A rule change goes into `ofceweb` (function, schema, examples, tests), then into `README.md` here.
+- The collection never publishes when the online base is unreachable or unreadable (it would drop every reused record): the fix for a corrupted online base is to delete it from the FTP, not to bypass the check.
 
 ## Commands
 
