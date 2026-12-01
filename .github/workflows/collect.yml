@@ -8,7 +8,7 @@ name: Collecte de la base
 on:
   push:
     branches: [main]
-    paths: ['registry/**']
+    paths: ['registry/**', 'authors.yml']
   schedule:
     # Après le rendu quotidien du blog (05:19 UTC). GitHub désactive ce cron
     # après 60 jours sans commit dans le dépôt : voir le README.

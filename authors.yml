@@ -1,0 +1,210 @@
+# Référentiel des auteurs de la base des contenus.
+#
+# Une fiche par auteur : personne, signature collective ou pseudonyme. La
+# collecte rapproche chaque nom saisi dans un manifeste du name ou d'un alias
+# d'une fiche, casse, accents et ponctuation ignorés. Un id ne se supprime ni
+# ne se renomme jamais. Mode d'emploi : README.md, section « Le référentiel
+# des auteurs ».
+
+- id: anissa-saumtally
+  name: Anissa Saumtally
+- id: anne-epaulard
+  name: Anne Epaulard
+- id: antoine-bouet
+  name: Antoine Bouët
+- id: antoine-math
+  name: Antoine Math
+- id: antoine-parent
+  name: Antoine Parent
+- id: aude-pommeret
+  name: Aude Pommeret
+- id: aurelien-eyquem
+  name: Aurélien Eyquem
+- id: aya-elewa
+  name: Aya Elewa
+  aliases: [Aya Elawou]
+- id: basile-grassi
+  name: Basile Grassi
+- id: benjamin-largier
+  name: Benjamin Largier
+- id: benoit-williatte
+  name: Benoit Williatte
+- id: bruno-coquet
+  name: Bruno Coquet
+- id: camille-boissel
+  name: Camille Boissel
+- id: carl-grekou
+  name: Carl Grekou
+- id: catherine-mathieu
+  name: Catherine Mathieu
+- id: cecile-bastidon
+  name: Cécile Bastidon
+- id: celine-antonin
+  name: Céline Antonin
+- id: christine-rifflart
+  name: Christine Rifflart
+- id: christophe-blot
+  name: Christophe Blot
+- id: clara-leonard
+  name: Clara Leonard
+- id: claudio-barbieri
+  name: Claudio Barbieri
+- id: clemence-briodeau
+  name: Clémence Briodeau
+- id: clement-jaubertie
+  name: Clément Jaubertie
+- id: cyril-jayet
+  name: Cyril Jayet
+- id: departement-analyse-prevision
+  name: Département Analyse et prévision
+- id: diane-giroud
+  name: Diane Giroud
+- id: edouard-gaudot
+  name: Édouard Gaudot
+- id: elliot-aurissergues
+  name: Elliot Aurissergues
+- id: elma-hadzic
+  name: Elma Hadzic
+- id: eloi-laurent
+  name: Eloi Laurent
+- id: emma-laveissiere
+  name: Emma Laveissière
+- id: eric-heyer
+  name: Eric Heyer
+- id: evens-salies
+  name: Evens Salies
+- id: fipaddict
+  name: Fipaddict
+- id: floriana-cerniglia
+  name: Floriana Cerniglia
+- id: francesco-saraceno
+  name: Francesco Saraceno
+- id: francois-geerolf
+  name: François Geerolf
+- id: francoise-milewski
+  name: Françoise Milewski
+- id: frederic-reynes
+  name: Frédéric Reynès
+- id: gilles-le-garrec
+  name: Gilles Le Garrec
+- id: gissela-landa
+  name: Gissela Landa
+- id: gregory-verdugo
+  name: Grégory Verdugo
+- id: guillaume-allegre
+  name: Guillaume Allègre
+- id: guillaume-chapelle
+  name: Guillaume Chapelle
+- id: helene-perivier
+  name: Hélène Périvier
+- id: herve-peleraux
+  name: Hervé Péléraux
+  aliases: [Hervé Péléreaux]
+- id: houssein-guimbard
+  name: Houssein Guimbard
+- id: hubert-kempf
+  name: Hubert Kempf
+- id: jean-belin
+  name: Jean Belin
+- id: jerome-clech
+  name: Jérôme Clech
+- id: jerome-creel
+  name: Jérôme Creel
+- id: jerome-hericourt
+  name: Jérôme Héricourt
+- id: jessica-coria
+  name: Jessica Coria
+- id: jin-wang
+  name: Jin Wang
+- id: jonas-kaiser
+  name: Jonas Kaiser
+- id: juliette-de-pierrebourg
+  name: Juliette de Pierrebourg
+- id: lionel-nesta
+  name: Lionel Nesta
+- id: lucas-symons
+  name: Lucas Symons
+- id: lucia-sequeira
+  name: Lucía Sequeira
+- id: luiz-awazu-pereira-da-silva
+  name: Luiz Awazu Pereira da Silva
+- id: magali-dauvin
+  name: Magali Dauvin
+- id: martin-souchier
+  name: Martin Souchier
+- id: mathieu-plane
+  name: Mathieu Plane
+- id: mattia-guerini
+  name: Mattia Guerini
+- id: mauro-napoletano
+  name: Mauro Napoletano
+- id: maxime-parodi
+  name: Maxime Parodi
+- id: meriem-hamdi-cherif
+  name: Meriem Hamdi-Cherif
+- id: michael-devereux
+  name: Michael Devereux
+- id: montserrat-botey
+  name: Montserrat Botey
+- id: muriel-pucci
+  name: Muriel Pucci
+  aliases: [Muriel Pucci-Porte]
+- id: nicolas-leron
+  name: Nicolas Leron
+- id: oceane-blomme
+  name: Océane Blomme
+- id: ombeline-jullien-de-pommerol
+  name: Ombeline Jullien de Pommerol
+- id: pablo-aguilar-perez
+  name: Pablo Aguilar Pérez
+- id: paul-malliet
+  name: Paul Malliet
+- id: penelope-gelman
+  name: Penelope Gelman
+- id: pervenche-beres
+  name: Pervenche Berès
+- id: pierre-cotterlaz
+  name: Pierre Cotterlaz
+- id: pierre-haroche
+  name: Pierre Haroche
+- id: pierre-madec
+  name: Pierre Madec
+- id: raul-sampognaro
+  name: Raul Sampognaro
+- id: robert-boyer
+  name: Robert Boyer
+- id: sabine-le-bayon
+  name: Sabine Le Bayon
+- id: sandra-daudignon
+  name: Sandra Daudignon
+- id: sandrine-levasseur
+  name: Sandrine Levasseur
+- id: sarah-guillou
+  name: Sarah Guillou
+- id: sebastien-bock
+  name: Sébastien Bock
+- id: seminaire-ofce-cevipof
+  name: Séminaire OFCE / CEVIPOF
+- id: stephane-auray
+  name: Stéphane Auray
+- id: tania-treibich
+  name: Tania Treibich
+- id: thierry-pouch
+  name: Thierry Pouch
+- id: thomas-grjebine
+  name: Thomas Grjebine
+- id: valentin-laprie
+  name: Valentin Laprie
+- id: vincent-aussilloux
+  name: Vincent Aussilloux
+- id: vincent-touze
+  name: Vincent Touzé
+- id: vincent-vicard
+  name: Vincent Vicard
+- id: xavier-ragot
+  name: Xavier Ragot
+- id: xavier-timbeau
+  name: Xavier Timbeau
+  orcid: "0000-0002-6198-5953"
+- id: ylane-gillet
+  name: Ylane Gillet

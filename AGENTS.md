@@ -1,16 +1,19 @@
 # AGENTS.md
 
-`contentdb` is the declaration log of the content database (OFCE, CEPII, IFE). It holds data and two workflows, and **no logic**: the checks and the collection live in the R package `ofceweb` (`R/check_registry.R`, `R/collect_contents.R`, schema `inst/schema/declaration-1.0.json`). See `README.md` for the declaration format, in French.
+`contentdb` is the declaration log and the authors reference of the content database (OFCE, CEPII, IFE). It holds data and three workflows, and **no logic**: the checks and the collection live in the R package `ofceweb` (`R/check_registry.R`, `R/check_authors.R`, `R/collect_contents.R`, schemas `inst/schema/declaration-1.0.json` and `inst/schema/authors-1.0.json`). See `README.md` for the declaration format, in French.
 
 ## Where things live
 
 - `registry/{annee}/{id}.json`: one declaration per content. `{annee}` is the year of first publication and never changes.
+- `authors.yml`: the authors reference, one record per author (`id` `prenom-nom`, `name`, optional `aliases` and `orcid`). The collection matches every name of a manifest's `authors` against it to fill `author_ids`. Person data (email, status, photo) belongs to the institute's team base, not here.
+- `.github/workflows/check-authors.yml`: on every push and pull request touching `authors.yml`, writes the previous version (`git show <before>:authors.yml`, empty when there is none) to `authors-before.yml` and calls `ofceweb::check_authors_ci()`.
 - `.github/workflows/check-registry.yml`: on every push and pull request, lists files deleted from `registry/` (`git diff --no-renames --diff-filter=D`) and calls `ofceweb::check_registry_ci()`.
-- `.github/workflows/collect.yml`: on a push to `main` touching `registry/`, daily at 06:00 UTC and on `workflow_dispatch` (no input), one run at a time (`concurrency`, no cancel). Calls `ofceweb::collect_contents_ci()` with the online base (`vars.CONTENTS_URL`) as previous base, then uploads `contents.json` with `curl` under a temporary name renamed afterwards (secrets `FTP_SERVER`/`FTP_USERNAME`/`FTP_PASSWORD`, `vars.FTP_DATA_DIR`), then downloads the public URL (cache-busting `?run=`) and checks with `cmp` that it serves the uploaded file. Full collection on every run: no `collector-state.json`.
+- `.github/workflows/collect.yml`: on a push to `main` touching `registry/` or `authors.yml`, daily at 06:00 UTC and on `workflow_dispatch` (no input), one run at a time (`concurrency`, no cancel). Calls `ofceweb::collect_contents_ci()` with the online base (`vars.CONTENTS_URL`) as previous base, then uploads `contents.json` with `curl` under a temporary name renamed afterwards (secrets `FTP_SERVER`/`FTP_USERNAME`/`FTP_PASSWORD`, `vars.FTP_DATA_DIR`), then downloads the public URL (cache-busting `?run=`) and checks with `cmp` that it serves the uploaded file. Full collection on every run: no `collector-state.json`.
 - Never committed here: the aggregated base `contents.json` (published on the FTP server by the collection).
 
 ## Rules
 
+- An `id` of `authors.yml` is never deleted or renamed (the team base and author pages reference it): on a name change, edit `name` and add the old name to `aliases`.
 - A file in `registry/` is never deleted or moved. A new declaration of the same content edits its file (`status`, `declared_at`, `declared_by`, or `manifest_url` for a new version); Git history is the log.
 - Commits `Declare <id>` come from `ofceweb`: `deploy_wp()`/`deploy_pb()` declare a WP or PB on its production deploy, through the GitHub API, with the deployer's token (`ofceweb/R/declare_content.R`). Any change to how a deploy declares goes there.
 - A direct push to `main` is allowed: the check runs after the fact and a bad declaration is fixed by a new commit. GitHub cannot reject a push based on a workflow.
@@ -19,4 +22,4 @@
 
 ## Commands
 
-- Check locally: `Rscript -e 'ofceweb::check_registry(".")'` (needs `ofceweb` and `jsonvalidate`).
+- Check locally: `Rscript -e 'ofceweb::check_registry(".")'` and `Rscript -e 'ofceweb::check_authors("authors.yml")'` (need `ofceweb` and `jsonvalidate`).
