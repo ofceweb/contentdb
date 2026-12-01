@@ -1,0 +1,60 @@
+# Contrôle du référentiel des auteurs, à chaque push et à chaque pull request
+# qui modifie authors.yml. Toute la logique est dans ofceweb::check_authors() ;
+# ce workflow ne fait qu'extraire la version précédente du fichier, pour
+# repérer un id supprimé ou renommé, et appeler ofceweb::check_authors_ci().
+
+name: Contrôle du référentiel des auteurs
+
+on:
+  push:
+    paths: ['authors.yml']
+  pull_request:
+    paths: ['authors.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check-authors:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Extraire la version précédente de authors.yml
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            before="$PR_BASE"
+          elif [ -z "$PUSH_BEFORE" ] || [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            # Première poussée d'une branche : rien à comparer.
+            : > authors-before.yml
+            exit 0
+          elif ! git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+            echo "::error::Commit précédent $PUSH_BEFORE introuvable (push forcé ?) : impossible de vérifier qu'aucun auteur n'a été supprimé."
+            exit 1
+          else
+            before="$PUSH_BEFORE"
+          fi
+          # Fichier absent de la version précédente (création) : rien à comparer.
+          git show "$before:authors.yml" > authors-before.yml 2>/dev/null || : > authors-before.yml
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            github::ofceweb/ofceweb@main
+            any::jsonvalidate
+
+      - name: Contrôler le référentiel
+        run: ofceweb::check_authors_ci("authors.yml", "authors-before.yml")
+        shell: Rscript {0}

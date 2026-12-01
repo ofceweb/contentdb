@@ -1,6 +1,6 @@
 # contentdb
 
-Journal des déclarations de la base des contenus de l'OFCE, du CEPII et de l'IFE.
+Journal des déclarations et référentiel des auteurs de la base des contenus de l'OFCE, du CEPII et de l'IFE.
 
 Chaque contenu publié (document de travail, policy brief, blog, revue…) porte un **manifeste** qui le décrit. Pour qu'il entre dans la base des contenus, on le **déclare** ici : un petit fichier JSON qui donne l'adresse de son manifeste. La collecte lit ce journal, télécharge les manifestes et construit la base. Si la base est perdue, rejouer le journal la reconstruit à l'identique.
 
@@ -100,11 +100,70 @@ Pour lancer le contrôle en local, depuis un clone du dépôt :
 ofceweb::check_registry(".")
 ```
 
+## Le référentiel des auteurs
+
+Le fichier `authors.yml` relie les noms d'auteurs, saisis librement dans les manifestes, à un identifiant stable par auteur. La collecte s'en sert pour remplir le champ `author_ids` de la base, que reprennent la base d'équipe de l'institut et les pages d'auteur.
+
+Une fiche par auteur, qu'il soit de l'institut ou extérieur, et aussi pour une signature collective (« Département Analyse et prévision ») ou un pseudonyme :
+
+```yaml
+- id: herve-peleraux
+  name: Hervé Péléraux
+  aliases: [Hervé Péléreaux]
+- id: xavier-timbeau
+  name: Xavier Timbeau
+  orcid: "0000-0002-6198-5953"
+```
+
+| Champ | Contenu |
+|---|---|
+| `id` | Obligatoire. Le prénom puis le nom, en minuscules sans accents, séparés par des tirets : `xavier-timbeau`, `guillaume-allegre`. Pour un homonyme, suffixe `-2`, `-3`… Un `id` ne change jamais. |
+| `name` | Obligatoire. Le nom d'affichage actuel. |
+| `aliases` | Facultatif. Les autres graphies du nom rencontrées dans les manifestes. |
+| `orcid` | Facultatif. L'identifiant ORCID, entre guillemets. |
+
+Aucun autre champ n'est admis : l'email, le statut, le département ou la photo vivent dans la base d'équipe. Le format complet est le schéma [`authors-1.0.json`](https://raw.githubusercontent.com/ofceweb/ofceweb/main/inst/schema/authors-1.0.json) du package `ofceweb`.
+
+### Comment un nom est reconnu
+
+Un nom saisi dans un manifeste est reconnu quand il est égal au `name` ou à l'un des `aliases` d'une fiche, sans tenir compte de la casse, des accents, de la ponctuation (tirets, points, apostrophes) ni des espaces en trop. « Guillaume Allégre », « GUILLAUME ALLEGRE » ou « Guillaume  Allègre » sont reconnus par la fiche « Guillaume Allègre » sans alias. Une faute de frappe (« Hervé Péléreaux ») demande un alias.
+
+### Corriger un nom non reconnu
+
+Le journal de chaque passage de la collecte signale les noms non reconnus (anomalie `author_unknown`), avec le contenu concerné. Pour en corriger un :
+
+- si c'est une autre graphie d'un auteur qui a déjà sa fiche, ajoutez-la à ses `aliases` ;
+- sinon, créez sa fiche ;
+- si c'est une erreur de saisie (« Vincent Vicard et al. » pour deux auteurs), corrigez le manifeste source.
+
+Le manifeste n'a pas à changer dans les deux premiers cas : un push sur `main` qui modifie `authors.yml` relance la collecte, et le nom est reconnu quelques minutes après.
+
+### Changement de nom
+
+On ne change jamais un `id`. On remplace `name` par le nouveau nom et on ajoute l'ancien aux `aliases` : les contenus signés de l'un ou l'autre nom gardent le même `id`.
+
+### Ce que vérifie le contrôle du référentiel
+
+À chaque push et à chaque pull request qui modifie `authors.yml`, le workflow **Contrôle du référentiel des auteurs** refuse :
+
+- une fiche qui ne respecte pas le format ci-dessus (`id` ou `name` manquant, `id` mal formé, champ inconnu, `orcid` mal formé, fichier qui n'est pas du YAML) ;
+- un `id` porté par deux fiches ;
+- un nom ou un alias qui désigne deux fiches, une fois casse, accents et ponctuation ignorés ;
+- un `id` supprimé ou renommé par rapport à la version précédente du fichier.
+
+Il rapporte toutes les erreurs ensemble, avec la fiche, le champ et le problème. Comme pour une déclaration, un commit direct non conforme entre dans `main` et GitHub vous prévient par e-mail. En attendant la correction, la collecte continue : un contenu dont les auteurs n'ont pas changé garde ses `author_ids`, les autres reçoivent des `null`, et le passage signale une seule anomalie `authors_invalid`.
+
+Pour lancer le contrôle en local, depuis un clone du dépôt :
+
+```r
+ofceweb::check_authors("authors.yml")
+```
+
 ## La collecte de la base
 
 Le workflow **Collecte de la base** (onglet **Actions**) construit la base des contenus à partir de tout le journal et la publie sur le FTP, à l'adresse publique donnée par la variable `CONTENTS_URL` (voir « Réglages »). Cette adresse ne répond qu'après le premier passage réussi. Il se lance :
 
-- à chaque push sur `main` qui modifie `registry/` : une déclaration entre dans la base quelques minutes après son commit (une pull request ne lance pas la collecte, sa fusion oui) ;
+- à chaque push sur `main` qui modifie `registry/` ou `authors.yml` : une déclaration, ou une correction du référentiel des auteurs, entre dans la base quelques minutes après son commit (une pull request ne lance pas la collecte, sa fusion oui) ;
 - chaque jour à 06:00 UTC, après le rendu du blog : les nouveaux billets du blog entrent dans la base sans nouvelle déclaration ;
 - à la demande, par le bouton **Run workflow** du workflow, sans rien saisir.
 
@@ -112,7 +171,7 @@ Chaque passage relit tout le journal et retélécharge tous les manifestes. Un p
 
 ### Lire le résultat d'un passage
 
-Le journal de l'étape « Collecter la base » donne le nombre d'enregistrements et la liste des anomalies : manifeste injoignable ou invalide, déclaration refusée, doublon, `parent` qui ne désigne aucun contenu. Une anomalie ne fait pas échouer le passage : un contenu dont le manifeste ne répond pas garde son enregistrement de la base en ligne, ou en est absent s'il n'y était pas.
+Le journal de l'étape « Collecter la base » donne le nombre d'enregistrements et la liste des anomalies : manifeste injoignable ou invalide, déclaration refusée, doublon, `parent` qui ne désigne aucun contenu, nom d'auteur non reconnu, référentiel des auteurs invalide. Une anomalie ne fait pas échouer le passage : un contenu dont le manifeste ne répond pas garde son enregistrement de la base en ligne, ou en est absent s'il n'y était pas.
 
 Un passage échoue (croix rouge, e-mail de GitHub) seulement quand la base n'a pas pu être publiée. La base en ligne reste alors inchangée, et le passage suivant reprend tout.
 
