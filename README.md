@@ -42,6 +42,27 @@ Aucun autre champ n'est admis. Le format complet est le schéma [`declaration-1.
 
 ## Déclarer un contenu
 
+### Au déploiement : automatique pour les documents de travail et les policy briefs
+
+Un document de travail (WP) ou un policy brief (PB) se déclare de lui-même quand on le déploie en production avec `ofceweb::deploy()` ou `ofceweb::publish()`. Une fois le déploiement FTP terminé, `ofceweb` lit le manifeste publié, le valide, puis committe la déclaration sur `main`, au nom de la personne qui déploie (commit `Declare <id>`) :
+
+- une première publication crée `registry/{annee}/{id}.json`, sous l'année de `date_published` du manifeste ;
+- une nouvelle version d'un WP modifie ce fichier : nouvelle `manifest_url`, nouveau `pdf_url`, nouveaux `declared_at` et `declared_by` ;
+- un redéploiement sans changement d'adresse ne fait aucun commit ;
+- un contenu retiré (`status: retired`) n'est **pas** republié par un redéploiement : on le republie à la main (voir plus bas) ;
+- rien n'est déclaré si le déploiement FTP échoue, ou si le manifeste publié est invalide.
+
+Ne déclarent **pas** : le staging et GitHub Pages, `render_wp()`/`render_pb()` lancés avec `site2branch = TRUE`, et le workflow `render_and_deploy.yml` lancé depuis l'onglet Actions d'un dépôt de document.
+
+**Si la déclaration n'a pas pu se faire**, par exemple parce que la personne qui déploie n'a pas le droit d'écrire dans ce dépôt, le déploiement reste fait et `ofceweb` affiche un avertissement avec le chemin du fichier et son contenu JSON complet. Deux façons de rattraper :
+
+- un admin committe ce fichier tel quel sur `main` ;
+- ou on redéploie le document, une fois le problème réglé : un contenu absent du journal est déclaré au redéploiement.
+
+Un document déployé avant la déclaration automatique se rattrape de la même façon, en le redéployant.
+
+### À la main : les autres contenus
+
 Deux façons, équivalentes. Dans les deux cas, le contrôle automatique s'exécute (onglet **Actions**).
 
 **Par commit direct** sur `main` : ajouter le fichier `registry/{annee}/{id}.json`, committer, pousser. Rapide, mais le contrôle s'exécute après coup : si la déclaration n'est pas conforme, elle est déjà dans `main`. GitHub vous prévient alors par e-mail, et vous la corrigez par un nouveau commit.

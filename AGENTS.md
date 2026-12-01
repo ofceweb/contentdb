@@ -12,6 +12,7 @@
 ## Rules
 
 - A file in `registry/` is never deleted or moved. A new declaration of the same content edits its file (`status`, `declared_at`, `declared_by`, or `manifest_url` for a new version); Git history is the log.
+- Commits `Declare <id>` come from `ofceweb`: `deploy_wp()`/`deploy_pb()` declare a WP or PB on its production deploy, through the GitHub API, with the deployer's token (`ofceweb/R/declare_content.R`). Any change to how a deploy declares goes there.
 - A direct push to `main` is allowed: the check runs after the fact and a bad declaration is fixed by a new commit. GitHub cannot reject a push based on a workflow.
 - A rule change goes into `ofceweb` (function, schema, examples, tests), then into `README.md` here.
 - The collection never publishes when the online base is unreachable or unreadable (it would drop every reused record): the fix for a corrupted online base is to delete it from the FTP, not to bypass the check.
