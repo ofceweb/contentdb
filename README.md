@@ -63,6 +63,8 @@ Un document déployé avant la déclaration automatique se rattrape de la même 
 
 ### À la main : les autres contenus
 
+Une publication qui n'existe qu'en PDF (étude et rapport, archive) suit la procédure [Décrire une publication en PDF seul](https://ofceweb.github.io/ofceweb/articles/pdf-seul.html) de la documentation d'`ofceweb` : où publier son manifeste, avec quel identifiant, puis comment le déclarer ici.
+
 Deux façons, équivalentes. Dans les deux cas, le contrôle automatique s'exécute (onglet **Actions**).
 
 **Par commit direct** sur `main` : ajouter le fichier `registry/{annee}/{id}.json`, committer, pousser. Rapide, mais le contrôle s'exécute après coup : si la déclaration n'est pas conforme, elle est déjà dans `main`. GitHub vous prévient alors par e-mail, et vous la corrigez par un nouveau commit.
