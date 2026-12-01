@@ -191,6 +191,7 @@ L'issue ne bouge que quand le rapport change :
 - un problème **nouveau**, ou une base non publiée, ajoute un commentaire qui mentionne les personnes de la variable `REPORT_MENTIONS` : elles reçoivent un e-mail ;
 - un problème **résolu**, ou un contenu sans thème qui passe dans le décompte des plus anciens, met à jour la description, sans commentaire ni e-mail ;
 - quand il ne reste plus aucun problème listé, un commentaire le dit et l'issue est **fermée**, même s'il reste des contenus anciens sans thème ; un problème qui revient la **rouvre** ;
+- une issue fermée à la main alors qu'il reste des problèmes reste fermée tant que le rapport ne change pas ; au premier changement, elle est rouverte et mise à jour, avec un commentaire seulement s'il y a un problème nouveau ;
 - un rapport identique au précédent ne touche pas l'issue : pas d'e-mail chaque jour pour le même problème.
 
 Ne créez pas d'autre issue à l'étiquette `rapport-de-collecte` : la collecte utilise la plus ancienne. Une issue au même titre sans l'étiquette est ignorée.
@@ -201,7 +202,7 @@ Un passage échoue (croix rouge, e-mail de GitHub à l'auteur du push) seulement
 
 Si le passage échoue avant même que R et `ofceweb` soient installés (réglage manquant, installation en échec), l'étape « Signaler un échec avant le rapport » ajoute à l'issue un commentaire « Passage échoué avant le rapport », lui aussi une seule fois tant que l'échec dure.
 
-Si seule la mise à jour de l'issue échoue (API GitHub indisponible), le passage est en échec avec le message « Rapport de collecte non mis à jour… La base n'est pas en cause » : la base a bien été publiée, et le passage suivant rattrape le rapport.
+Si seule la mise à jour de l'issue échoue (API GitHub indisponible), le passage est en échec avec le message « Rapport de collecte non mis à jour… La base n'est pas en cause » : la base a bien été publiée, et le passage suivant rattrape le rapport, y compris le commentaire et son e-mail s'ils n'étaient pas partis.
 
 ### Débloquer la collecte quand la base en ligne est corrompue
 
