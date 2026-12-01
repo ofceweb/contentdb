@@ -130,7 +130,7 @@ Un nom saisi dans un manifeste est reconnu quand il est égal au `name` ou à l'
 
 ### Corriger un nom non reconnu
 
-Le journal de chaque passage de la collecte signale les noms non reconnus (anomalie `author_unknown`), avec le contenu concerné. Pour en corriger un :
+Le rapport de collecte (voir « Lire le résultat d'un passage ») signale les noms non reconnus (anomalie `author_unknown`), avec le contenu concerné. Pour en corriger un :
 
 - si c'est une autre graphie d'un auteur qui a déjà sa fiche, ajoutez-la à ses `aliases` ;
 - sinon, créez sa fiche ;
@@ -169,11 +169,39 @@ Le workflow **Collecte de la base** (onglet **Actions**) construit la base des c
 
 Chaque passage relit tout le journal et retélécharge tous les manifestes. Un passage réussi remet donc toute la base à jour : il rattrape un passage manqué ou échoué. Deux passages ne tournent jamais en même temps.
 
-### Lire le résultat d'un passage
+### Lire le résultat d'un passage : le rapport de collecte
 
-Le journal de l'étape « Collecter la base » donne le nombre d'enregistrements et la liste des anomalies : manifeste injoignable ou invalide, déclaration refusée, doublon, `parent` qui ne désigne aucun contenu, nom d'auteur non reconnu, référentiel des auteurs invalide. Une anomalie ne fait pas échouer le passage : un contenu dont le manifeste ne répond pas garde son enregistrement de la base en ligne, ou en est absent s'il n'y était pas.
+Chaque passage produit un rapport de collecte, qui liste ce qu'il y a à corriger, section par section :
 
-Un passage échoue (croix rouge, e-mail de GitHub) seulement quand la base n'a pas pu être publiée. La base en ligne reste alors inchangée, et le passage suivant reprend tout.
+- **Base non publiée** : le passage n'a pas remplacé la base en ligne (voir plus bas) ;
+- **Manifestes et déclarations en erreur** : manifeste injoignable ou invalide, manifeste qui ne porte pas l'`id` de sa déclaration, doublon, déclaration refusée par le contrôle ;
+- **Auteurs non reconnus** : nom absent de `authors.yml`, ou référentiel des auteurs invalide (voir « Corriger un nom non reconnu ») ;
+- **Contenus sans thème** : contenu publié sans `categories`. Ceux publiés depuis 30 jours au plus sont listés un par un ; les plus anciens sont seulement comptés, par type de contenu, pour suivre le classement du stock. La zone géographique (`region`) n'est pas contrôlée : elle est facultative ;
+- **Autres anomalies** : `parent` qui ne désigne aucun contenu, base précédente illisible.
+
+Chaque ligne nomme le contenu, son fichier de déclaration et le problème, et chaque section dit comment corriger. Une anomalie ne fait pas échouer le passage : un contenu dont le manifeste ne répond pas garde son enregistrement de la base en ligne, ou en est absent s'il n'y était pas.
+
+Le rapport se lit à deux endroits :
+
+- sur la page de chaque passage, dans l'onglet **Actions** (résumé « Rapport de collecte ») ;
+- dans l'issue **Rapport de collecte** du dépôt (étiquette `rapport-de-collecte`), tenue à jour par la collecte.
+
+L'issue ne bouge que quand le rapport change :
+
+- un problème **nouveau**, ou une base non publiée, ajoute un commentaire qui mentionne les personnes de la variable `REPORT_MENTIONS` : elles reçoivent un e-mail ;
+- un problème **résolu**, ou un contenu sans thème qui passe dans le décompte des plus anciens, met à jour la description, sans commentaire ni e-mail ;
+- quand il ne reste plus aucun problème listé, un commentaire le dit et l'issue est **fermée**, même s'il reste des contenus anciens sans thème ; un problème qui revient la **rouvre** ;
+- un rapport identique au précédent ne touche pas l'issue : pas d'e-mail chaque jour pour le même problème.
+
+Ne créez pas d'autre issue à l'étiquette `rapport-de-collecte` : la collecte utilise la plus ancienne. Une issue au même titre sans l'étiquette est ignorée.
+
+### Quand un passage échoue
+
+Un passage échoue (croix rouge, e-mail de GitHub à l'auteur du push) seulement quand la base n'a pas pu être publiée. La base en ligne reste alors inchangée, et le passage suivant reprend tout. L'échec est aussi signalé dans l'issue du rapport, avec le lien du passage, une seule fois tant qu'il dure.
+
+Si le passage échoue avant même que R et `ofceweb` soient installés (réglage manquant, installation en échec), l'étape « Signaler un échec avant le rapport » ajoute à l'issue un commentaire « Passage échoué avant le rapport », lui aussi une seule fois tant que l'échec dure.
+
+Si seule la mise à jour de l'issue échoue (API GitHub indisponible), le passage est en échec avec le message « Rapport de collecte non mis à jour… La base n'est pas en cause » : la base a bien été publiée, et le passage suivant rattrape le rapport.
 
 ### Débloquer la collecte quand la base en ligne est corrompue
 
@@ -189,7 +217,8 @@ Le workflow lit ses accès dans les réglages du dépôt (**Settings → Secrets
 
 - secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` : le compte FTP ;
 - variable `FTP_DATA_DIR` : le dossier de la base, vu depuis la racine du compte FTP, sans `/` au début ni à la fin ;
-- variable `CONTENTS_URL` : l'adresse publique de la base.
+- variable `CONTENTS_URL` : l'adresse publique de la base ;
+- variable `REPORT_MENTIONS` : les logins GitHub des personnes à prévenir par le rapport de collecte, séparés par des espaces (`xtimbeau autre-login`). Pour prévenir une personne de plus, ajoutez son login : aucun commit n'est nécessaire. Vide, l'issue est tenue à jour sans prévenir personne, et le résumé de chaque passage le signale. Chacun peut aussi suivre l'issue (bouton **Subscribe**) pour en recevoir les commentaires.
 
 Pour lancer la même collecte en local, depuis un clone du dépôt :
 
