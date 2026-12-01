@@ -112,8 +112,10 @@ jobs:
 
       # Seule logique du dépôt, faute de R : quand R ou ofceweb n'a pas pu être
       # installé, ou qu'un réglage manque, signale l'échec dans l'issue du
-      # rapport, une seule fois tant que l'échec dure (marqueur dans le dernier
-      # commentaire). La description de l'issue est laissée au passage suivant.
+      # rapport, une seule fois tant que l'échec dure. Le marqueur, ajouté à la
+      # fin de la description après le commentaire, est retiré par l'étape
+      # « Rapport de collecte » du passage réussi suivant, qui réécrit la
+      # description : un nouvel échec est alors signalé de nouveau.
       - name: Signaler un échec avant le rapport
         if: always() && steps.deps.outcome != 'success'
         env:
@@ -132,8 +134,8 @@ jobs:
               --body "Rapport de la collecte de la base des contenus. Le prochain passage complet remplira cette description.")
             number="${url##*/}"
           fi
-          last=$(gh issue view "$number" --repo "$repo" --json comments --jq '.comments[-1].body // ""')
-          if [[ "$last" == *"$marker"* ]]; then
+          body=$(gh issue view "$number" --repo "$repo" --json body --jq '.body')
+          if [[ "$body" == *"$marker"* ]]; then
             echo "Échec déjà signalé dans l'issue #$number."
             exit 0
           fi
@@ -146,7 +148,9 @@ jobs:
           ${mentions# }
 
           **Passage échoué avant le rapport** : R ou ofceweb n'a pas pu être installé, ou un réglage manque. La base n'a pas été publiée. Voir le [passage]($RUN_URL) pour l'étape en échec.
-
-          $marker
           EOF
           gh issue comment "$number" --repo "$repo" --body-file comment.md
+          # Marqueur posé après le commentaire : si le commentaire échoue, le
+          # passage suivant le renvoie.
+          printf '%s\n\n%s\n' "$body" "$marker" > body.md
+          gh issue edit "$number" --repo "$repo" --body-file body.md
