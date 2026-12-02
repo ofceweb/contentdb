@@ -22,6 +22,8 @@ concurrency:
 
 permissions:
   contents: read
+  # Pour l'issue « Rapport de collecte ».
+  issues: write
 
 jobs:
   collect:
@@ -51,6 +53,7 @@ jobs:
           use-public-rspm: true
 
       - uses: r-lib/actions/setup-r-dependencies@v2
+        id: deps
         with:
           packages: |
             github::ofceweb/ofceweb@main
@@ -59,10 +62,11 @@ jobs:
       # Télécharge la base en ligne comme base précédente, collecte le journal
       # et écrit contents.json. Échoue, sans rien écrire, si la base en ligne
       # ne répond pas ou est illisible : la base en ligne reste alors inchangée.
+      # Écrit aussi collect-report.json, lu par l'étape « Rapport de collecte ».
       - name: Collecter la base
         env:
           CONTENTS_URL: ${{ vars.CONTENTS_URL }}
-        run: ofceweb::collect_contents_ci(".", Sys.getenv("CONTENTS_URL"), "contents.json")
+        run: ofceweb::collect_contents_ci(".", Sys.getenv("CONTENTS_URL"), "contents.json", report = "collect-report.json")
         shell: Rscript {0}
 
       # Envoi sous un nom temporaire, puis renommage : un lecteur ne voit
@@ -83,6 +87,7 @@ jobs:
       # octet par octet au fichier envoyé : un FTP_DATA_DIR qui ne correspond
       # pas à CONTENTS_URL laisserait en ligne une ancienne base.
       - name: Vérifier la base en ligne
+        id: verify
         env:
           CONTENTS_URL: ${{ vars.CONTENTS_URL }}
         run: |
@@ -92,3 +97,60 @@ jobs:
             exit 1
           fi
           python3 -c 'import json; print(len(json.load(open("online.json"))), "enregistrements en ligne")'
+
+      # Résumé sur la page du passage et issue « Rapport de collecte ». Tourne
+      # même après un échec, dès que R et ofceweb sont installés : la base est
+      # publiée seulement si l'étape de vérification a réussi.
+      - name: Rapport de collecte
+        if: always() && steps.deps.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_MENTIONS: ${{ vars.REPORT_MENTIONS }}
+          PUBLISHED: ${{ steps.verify.outcome == 'success' }}
+        run: ofceweb::collect_report_ci("collect-report.json", published = Sys.getenv("PUBLISHED") == "true")
+        shell: Rscript {0}
+
+      # Seule logique du dépôt, faute de R : quand R ou ofceweb n'a pas pu être
+      # installé, ou qu'un réglage manque, signale l'échec dans l'issue du
+      # rapport, une seule fois tant que l'échec dure. Le marqueur, ajouté à la
+      # fin de la description après le commentaire, est retiré par l'étape
+      # « Rapport de collecte » du passage réussi suivant, qui réécrit la
+      # description : un nouvel échec est alors signalé de nouveau.
+      - name: Signaler un échec avant le rapport
+        if: always() && steps.deps.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_MENTIONS: ${{ vars.REPORT_MENTIONS }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          repo="$GITHUB_REPOSITORY"
+          marker="<!-- ofceweb-collect-fallback -->"
+          gh label create rapport-de-collecte --repo "$repo" --color d93f0b \
+            --description "Rapport de la collecte de la base des contenus" --force
+          number=$(gh issue list --repo "$repo" --label rapport-de-collecte --state all --limit 100 \
+            --json number --jq 'map(.number) | min // empty')
+          if [ -z "$number" ]; then
+            url=$(gh issue create --repo "$repo" --title "Rapport de collecte" --label rapport-de-collecte \
+              --body "Rapport de la collecte de la base des contenus. Le prochain passage complet remplira cette description.")
+            number="${url##*/}"
+          fi
+          body=$(gh issue view "$number" --repo "$repo" --json body --jq '.body')
+          if [[ "$body" == *"$marker"* ]]; then
+            echo "Échec déjà signalé dans l'issue #$number."
+            exit 0
+          fi
+          gh issue reopen "$number" --repo "$repo" || true
+          mentions=""
+          for login in $(echo "$REPORT_MENTIONS" | tr ',' ' '); do
+            mentions="$mentions @${login#@}"
+          done
+          cat > comment.md <<EOF
+          ${mentions# }
+
+          **Passage échoué avant le rapport** : R ou ofceweb n'a pas pu être installé, ou un réglage manque. La base n'a pas été publiée. Voir le [passage]($RUN_URL) pour l'étape en échec.
+          EOF
+          gh issue comment "$number" --repo "$repo" --body-file comment.md
+          # Marqueur posé après le commentaire : si le commentaire échoue, le
+          # passage suivant le renvoie.
+          printf '%s\n\n%s\n' "$body" "$marker" > body.md
+          gh issue edit "$number" --repo "$repo" --body-file body.md
