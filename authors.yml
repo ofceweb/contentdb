@@ -6,10 +6,22 @@
 # ne se renomme jamais. Mode d'emploi : README.md, section « Le référentiel
 # des auteurs ».
 
+- id: adeline-gueret
+  name: Adeline Guéret
+- id: alexandre-tourbah
+  name: Alexandre Tourbah
+- id: amel-falah
+  name: Amel Falah
+- id: andre-masson
+  name: André Masson
+- id: andrew-watt
+  name: Andrew Watt
 - id: anissa-saumtally
   name: Anissa Saumtally
 - id: anne-epaulard
   name: Anne Epaulard
+- id: anne-sophie-alsif
+  name: Anne-Sophie Alsif
 - id: antoine-bouet
   name: Antoine Bouët
 - id: antoine-math
@@ -20,6 +32,8 @@
   name: Aude Pommeret
 - id: aurelien-eyquem
   name: Aurélien Eyquem
+- id: aurelien-saussay
+  name: Aurélien Saussay
 - id: aya-elewa
   name: Aya Elewa
   aliases: [Aya Elawou]
@@ -29,12 +43,20 @@
   name: Benjamin Largier
 - id: benoit-williatte
   name: Benoit Williatte
+- id: bruno-bjai
+  name: Bruno Bjai
 - id: bruno-coquet
   name: Bruno Coquet
+- id: bruno-ducoudre
+  name: Bruno Ducoudré
+- id: bruno-ventelou
+  name: Bruno Ventelou
 - id: camille-boissel
   name: Camille Boissel
 - id: carl-grekou
   name: Carl Grekou
+- id: caroline-bozou
+  name: Caroline Bozou
 - id: catherine-mathieu
   name: Catherine Mathieu
 - id: cecile-bastidon
@@ -53,42 +75,75 @@
   name: Clémence Briodeau
 - id: clement-jaubertie
   name: Clément Jaubertie
+- id: come-poirier
+  name: Côme Poirier
+- id: cyrielle-gaglio
+  name: Cyrielle Gaglio
 - id: cyril-jayet
   name: Cyril Jayet
+- id: davide-romelli
+  name: Davide Romelli
 - id: departement-analyse-prevision
   name: Département Analyse et prévision
+  aliases: [OFCE Analysis and Forecasting Department, DAP]
+- id: departement-innovation-concurrence
+  name: Département Innovation et concurrence
+  aliases: [DRIC]
 - id: diane-giroud
   name: Diane Giroud
+- id: edgar-carpentier-charlety
+  name: Edgar Carpentier-Charléty
 - id: edouard-gaudot
   name: Édouard Gaudot
+- id: elie-cohen
+  name: Elie Cohen
 - id: elliot-aurissergues
   name: Elliot Aurissergues
 - id: elma-hadzic
   name: Elma Hadzic
 - id: eloi-laurent
   name: Eloi Laurent
+- id: elsa-feltz
+  name: Elsa Feltz
 - id: emma-laveissiere
   name: Emma Laveissière
+- id: emmanuel-combe
+  name: Emmanuel Combe
+- id: emmanuelle-faure
+  name: Emmanuelle Faure
 - id: eric-heyer
   name: Eric Heyer
 - id: evens-salies
   name: Evens Salies
 - id: fipaddict
   name: Fipaddict
+- id: florence-jusot
+  name: Florence Jusot
 - id: floriana-cerniglia
   name: Floriana Cerniglia
 - id: francesco-saraceno
   name: Francesco Saraceno
+- id: francesco-vona
+  name: Francesco Vona
 - id: francois-geerolf
   name: François Geerolf
 - id: francoise-milewski
   name: Françoise Milewski
+- id: frederic-gannon
+  name: Frédéric Gannon
+- id: frederic-marty
+  name: Frédéric Marty
 - id: frederic-reynes
   name: Frédéric Reynès
+- id: gerard-cornilleau
+  name: Gérard Cornilleau
 - id: gilles-le-garrec
   name: Gilles Le Garrec
+- id: giovanni-ricco
+  name: Giovanni Ricco
 - id: gissela-landa
   name: Gissela Landa
+  aliases: [Gissela Landa Rivera]
 - id: gregory-verdugo
   name: Grégory Verdugo
 - id: guillaume-allegre
@@ -97,6 +152,8 @@
   name: Guillaume Chapelle
 - id: helene-perivier
   name: Hélène Périvier
+- id: henri-sterdyniak
+  name: Henri Sterdyniak
 - id: herve-peleraux
   name: Hervé Péléraux
   aliases: [Hervé Péléreaux]
@@ -106,36 +163,51 @@
   name: Hubert Kempf
 - id: jean-belin
   name: Jean Belin
+- id: jean-luc-gaffard
+  name: Jean-Luc Gaffard
+- id: jean-philippe-bertocchio
+  name: Jean-Philippe Bertocchio
 - id: jerome-clech
   name: Jérôme Clech
 - id: jerome-creel
   name: Jérôme Creel
 - id: jerome-hericourt
   name: Jérôme Héricourt
+- id: jerome-wittwer
+  name: Jérôme Wittwer
 - id: jessica-coria
   name: Jessica Coria
 - id: jin-wang
   name: Jin Wang
+- id: johanna-deperi
+  name: Johanna Deperi
 - id: jonas-kaiser
   name: Jonas Kaiser
 - id: juliette-de-pierrebourg
   name: Juliette de Pierrebourg
+- id: leo-aparisi-de-lannoy
+  name: Léo Aparisi de Lannoy
 - id: lionel-nesta
   name: Lionel Nesta
 - id: lucas-symons
   name: Lucas Symons
 - id: lucia-sequeira
   name: Lucía Sequeira
+- id: ludovic-dibiaggio
+  name: Ludovic Dibiaggio
 - id: luiz-awazu-pereira-da-silva
   name: Luiz Awazu Pereira da Silva
 - id: magali-dauvin
   name: Magali Dauvin
+- id: mario-holzner
+  name: Mario Holzner
 - id: martin-souchier
   name: Martin Souchier
 - id: mathieu-plane
   name: Mathieu Plane
 - id: mattia-guerini
   name: Mattia Guerini
+  aliases: [Mattia Guerin]
 - id: mauro-napoletano
   name: Mauro Napoletano
 - id: maxime-parodi
@@ -144,6 +216,12 @@
   name: Meriem Hamdi-Cherif
 - id: michael-devereux
   name: Michael Devereux
+- id: michel-fouquin
+  name: Michel Fouquin
+- id: michele-pezzoni
+  name: Michele Pezzoni
+- id: mohamed-keita
+  name: Mohamed Keita
 - id: montserrat-botey
   name: Montserrat Botey
 - id: muriel-pucci
@@ -153,10 +231,16 @@
   name: Nicolas Leron
 - id: oceane-blomme
   name: Océane Blomme
+- id: odile-chagny
+  name: Odile Chagny
+- id: ofce
+  name: OFCE
 - id: ombeline-jullien-de-pommerol
   name: Ombeline Jullien de Pommerol
 - id: pablo-aguilar-perez
   name: Pablo Aguilar Pérez
+- id: paul-hubert
+  name: Paul Hubert
 - id: paul-malliet
   name: Paul Malliet
 - id: penelope-gelman
@@ -169,8 +253,12 @@
   name: Pierre Haroche
 - id: pierre-madec
   name: Pierre Madec
+- id: raphael-chiappini
+  name: Raphaël Chiappini
 - id: raul-sampognaro
   name: Raul Sampognaro
+- id: richard-balme
+  name: Richard Balme
 - id: robert-boyer
   name: Robert Boyer
 - id: sabine-le-bayon
@@ -183,8 +271,12 @@
   name: Sarah Guillou
 - id: sebastien-bock
   name: Sébastien Bock
+- id: sebastien-villemot
+  name: Sébastien Villemot
 - id: seminaire-ofce-cevipof
   name: Séminaire OFCE / CEVIPOF
+- id: stefano-schiavo
+  name: Stefano Schiavo
 - id: stephane-auray
   name: Stéphane Auray
 - id: tania-treibich
@@ -197,6 +289,8 @@
   name: Valentin Laprie
 - id: vincent-aussilloux
   name: Vincent Aussilloux
+- id: vincent-charlet
+  name: Vincent Charlet
 - id: vincent-touze
   name: Vincent Touzé
 - id: vincent-vicard
@@ -208,3 +302,5 @@
   orcid: "0000-0002-6198-5953"
 - id: ylane-gillet
   name: Ylane Gillet
+- id: zakaria-babutsidze
+  name: Zakaria Babutsidze
