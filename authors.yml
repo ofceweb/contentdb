@@ -10,6 +10,8 @@
   name: Adeline Guéret
 - id: aizhan-shorman
   name: Aizhan Shorman
+- id: akshay-juleemun
+  name: Akshay Juleemun
 - id: alais-martin-baillon
   name: Alaïs Martin-Baillon
 - id: alberto-cardaci
@@ -76,6 +78,8 @@
   name: Audrey Berry
 - id: audrey-etienne
   name: Audrey Etienne
+- id: augusto-hasman
+  name: Augusto Hasman
 - id: aurelien-eyquem
   name: Aurélien Eyquem
 - id: aurelien-saussay
@@ -159,6 +163,8 @@
   name: Daniel Puig
 - id: daniele-giachini
   name: Daniele Giachini
+- id: danielle-schweisguth
+  name: Danielle Schweisguth
 - id: david-fuller
   name: David Fuller
   aliases: [David L. Fuller]
@@ -190,6 +196,8 @@
   name: Edgar Aubisse
 - id: edgar-carpentier-charlety
   name: Edgar Carpentier-Charléty
+- id: edouard-challe
+  name: Édouard Challe
 - id: edouard-gaudot
   name: Édouard Gaudot
 - id: edward-lorenz
@@ -315,6 +323,8 @@
   name: Guillaume Corlay
 - id: guillaume-daudin
   name: Guillaume Daudin
+- id: guillaume-dolle
+  name: Guillaume Dollé
 - id: hadrien-camatte
   name: Hadrien Camatte
 - id: helene-perivier
@@ -324,6 +334,8 @@
 - id: herve-peleraux
   name: Hervé Péléraux
   aliases: [Hervé Péléreaux]
+- id: hippolyte-dervaux
+  name: Hippolyte Dervaux
 - id: houssein-guimbard
   name: Houssein Guimbard
 - id: hubert-kempf
@@ -336,6 +348,8 @@
   name: Italo Colantone
 - id: jacopo-staccioli
   name: Jacopo Staccioli
+- id: jacques-le-cacheux
+  name: Jacques Le Cacheux
 - id: jakub-janus
   name: Jakub Janus
 - id: javier-ortega
@@ -348,6 +362,10 @@
   name: Jean Jouzel
 - id: jean-luc-gaffard
   name: Jean-Luc Gaffard
+- id: jean-marcel-jeanneney
+  name: Jean-Marcel Jeanneney
+- id: jean-paul-fitoussi
+  name: Jean-Paul Fitoussi
 - id: jean-philippe-bertocchio
   name: Jean-Philippe Bertocchio
 - id: jenny-helstroffer
@@ -437,6 +455,8 @@
   name: Mariana Mazzucato
 - id: mario-holzner
   name: Mario Holzner
+- id: marion-cochard
+  name: Marion Cochard
 - id: martin-souchier
   name: Martin Souchier
 - id: massimo-amato
@@ -467,6 +487,8 @@
 - id: michael-devereux
   name: Michael Devereux
   aliases: [Michael B. Devereux]
+- id: michel-forse
+  name: Michel Forsé
 - id: michel-fouquin
   name: Michel Fouquin
 - id: michel-guillard
@@ -538,6 +560,8 @@
   name: Philipp Harting
 - id: philippe-aghion
   name: Philippe Aghion
+- id: philippe-weil
+  name: Philippe Weil
 - id: phurichai-rungcharoenkitkul
   name: Phurichai Rungcharoenkitkul
 - id: pierluigi-murro
@@ -565,6 +589,10 @@
   name: Raul Sampognaro
 - id: reguina-hatzipetrou-andronikou
   name: Reguina Hatzipetrou-Andronikou
+- id: remi-odry
+  name: Rémi Odry
+- id: ricardo-pinois
+  name: Ricardo Pinois
 - id: riccardo-degasperi
   name: Riccardo Degasperi
 - id: richard-balme
@@ -584,8 +612,11 @@
   name: Rose Portier
 - id: sabine-le-bayon
   name: Sabine Le Bayon
+  aliases: [Sabine Lebayon]
 - id: sandra-daudignon
   name: Sandra Daudignon
+- id: sandra-fronteau
+  name: Sandra Fronteau
 - id: sandrine-jacob-leal
   name: Sandrine Jacob Leal
 - id: sandrine-levasseur
@@ -628,6 +659,8 @@
   name: Stéphane Rossignol
 - id: stephen-bazen
   name: Stephen Bazen
+- id: sylvain-barde
+  name: Sylvain Barde
 - id: tan-tran
   name: Tan Tran
 - id: tania-treibich
@@ -687,6 +720,8 @@
 - id: xavier-timbeau
   name: Xavier Timbeau
   orcid: "0000-0002-6198-5953"
+- id: yasser-yeddir-tamsamani
+  name: Yasser Yeddir-Tamsamani
 - id: ylane-gillet
   name: Ylane Gillet
 - id: zakaria-babutsidze
