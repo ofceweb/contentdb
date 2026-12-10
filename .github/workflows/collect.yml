@@ -1,4 +1,4 @@
-# Collecte de la base des contenus et publication de contents.json sur le FTP.
+# Collecte de la base des contenus et publication de contents.json par SSH.
 # Toute la logique est dans ofceweb::collect_contents_ci() : ce workflow ne fait
 # que l'appeler, puis envoyer le fichier écrit. Une collecte est complète à
 # chaque passage : un passage réussi rattrape tout passage manqué ou échoué.
@@ -10,9 +10,11 @@ on:
     branches: [main]
     paths: ['registry/**', 'authors.yml']
   schedule:
-    # Après le rendu quotidien du blog (05:19 UTC). GitHub désactive ce cron
-    # après 60 jours sans commit dans le dépôt : voir le README.
-    - cron: '0 6 * * *'
+    # Toutes les six heures, à 17 minutes après l'heure pour éviter le début
+    # d'heure. GitHub lance ces passages en retard, ou en saute : le passage
+    # suivant rattrape. GitHub désactive ce cron après 60 jours sans commit
+    # dans le dépôt : voir le README.
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 # Un seul passage à la fois ; un passage déclenché pendant un autre attend.
@@ -36,10 +38,10 @@ jobs:
       - name: Vérifier la configuration
         env:
           CONTENTS_URL: ${{ vars.CONTENTS_URL }}
-          FTP_DATA_DIR: ${{ vars.FTP_DATA_DIR }}
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
         run: |
-          for v in CONTENTS_URL FTP_DATA_DIR FTP_SERVER; do
+          for v in CONTENTS_URL SSH_USER SSH_KEY; do
             if [ -z "${!v}" ]; then
               echo "::error::$v n'est pas défini dans les réglages du dépôt (Settings → Secrets and variables → Actions)."
               exit 1
@@ -60,40 +62,43 @@ jobs:
             any::jsonvalidate
 
       # Télécharge la base en ligne comme base précédente, collecte le journal
-      # et écrit contents.json. Échoue, sans rien écrire, si la base en ligne
-      # ne répond pas ou est illisible : la base en ligne reste alors inchangée.
-      # Écrit aussi collect-report.json, lu par l'étape « Rapport de collecte ».
+      # et écrit publish/contents.json. Échoue, sans rien écrire, si la base en
+      # ligne ne répond pas ou est illisible : la base en ligne reste alors
+      # inchangée. Écrit aussi collect-report.json, hors du dossier publié, lu
+      # par l'étape « Rapport de collecte ».
       - name: Collecter la base
         env:
           CONTENTS_URL: ${{ vars.CONTENTS_URL }}
-        run: ofceweb::collect_contents_ci(".", Sys.getenv("CONTENTS_URL"), "contents.json", report = "collect-report.json")
+        run: |
+          dir.create("publish", showWarnings = FALSE)
+          ofceweb::collect_contents_ci(".", Sys.getenv("CONTENTS_URL"), "publish/contents.json", report = "collect-report.json")
         shell: Rscript {0}
 
-      # Envoi sous un nom temporaire, puis renommage : un lecteur ne voit
-      # jamais une base à moitié écrite.
-      - name: Publier la base sur le FTP
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_DATA_DIR: ${{ vars.FTP_DATA_DIR }}
-        run: |
-          curl --fail --show-error --silent --ssl --ftp-create-dirs \
-            --user "$FTP_USERNAME:$FTP_PASSWORD" \
-            -T contents.json "ftp://$FTP_SERVER/$FTP_DATA_DIR/contents.json.tmp" \
-            -Q "-RNFR contents.json.tmp" -Q "-RNTO contents.json"
+      # Envoie le dossier publish/, qui ne contient que la base, dans le dossier
+      # d'arrivée du compte SSH, qui est celui de la base. rsync écrit sous un
+      # nom temporaire puis renomme : un lecteur ne voit jamais une base à
+      # moitié écrite. L'action supprime un fichier qu'elle avait envoyé et qui
+      # manque dans publish/ : elle ne tourne qu'après une collecte réussie,
+      # qui écrit toujours la base.
+      - name: Publier la base
+        uses: ofceweb/ssh-deploy@v1
+        with:
+          username: ${{ secrets.SSH_USER }}
+          ssh-key: ${{ secrets.SSH_KEY }}
+          local-dir: publish
+          server-dir: ./
 
       # Télécharge la base à son adresse publique, sans cache, et la compare
-      # octet par octet au fichier envoyé : un FTP_DATA_DIR qui ne correspond
-      # pas à CONTENTS_URL laisserait en ligne une ancienne base.
+      # octet par octet au fichier envoyé : un dossier de compte qui ne
+      # correspond pas à CONTENTS_URL laisserait en ligne une ancienne base.
       - name: Vérifier la base en ligne
         id: verify
         env:
           CONTENTS_URL: ${{ vars.CONTENTS_URL }}
         run: |
           curl --fail --show-error --silent -o online.json "$CONTENTS_URL?run=$GITHUB_RUN_ID"
-          if ! cmp -s online.json contents.json; then
-            echo "::error::La base servie à $CONTENTS_URL n'est pas celle qui vient d'être envoyée. Vérifiez que FTP_DATA_DIR correspond à CONTENTS_URL."
+          if ! cmp -s online.json publish/contents.json; then
+            echo "::error::La base servie à $CONTENTS_URL n'est pas celle qui vient d'être envoyée. Vérifiez que le dossier du compte SSH_USER correspond à CONTENTS_URL."
             exit 1
           fi
           python3 -c 'import json; print(len(json.load(open("online.json"))), "enregistrements en ligne")'
