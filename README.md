@@ -206,7 +206,7 @@ Si seule la mise à jour de l'issue échoue (API GitHub indisponible), le passag
 
 ### Débloquer la collecte quand la base en ligne est corrompue
 
-Chaque passage part de la base en ligne. Si elle ne répond pas ou n'est pas lisible, le passage refuse de publier, pour ne pas perdre les enregistrements qu'il aurait repris. Si la base en ligne est réellement abîmée, tous les passages échouent avec le message « Base en ligne illisible ». Pour débloquer, supprimez `contents.json` du dossier `data/` du site de l'OFCE sur l'hébergement, par SSH avec le compte principal ou par le gestionnaire de fichiers d'OVH, puis relancez le workflow avec **Run workflow** : il reconstruit la base sans base précédente.
+Chaque passage part de la base en ligne. Si elle ne répond pas ou n'est pas lisible, le passage refuse de publier, pour ne pas perdre les enregistrements qu'il aurait repris. Si la base en ligne est réellement abîmée, tous les passages échouent avec le message « Base en ligne illisible ». Pour débloquer, supprimez `contents.json` du dossier `data/` du site de l'IFE sur l'hébergement, par SSH avec le compte principal ou par le gestionnaire de fichiers d'OVH, puis relancez le workflow avec **Run workflow** : il reconstruit la base sans base précédente.
 
 ### Réactiver la collecte quotidienne
 
