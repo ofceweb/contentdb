@@ -208,9 +208,9 @@ Si seule la mise à jour de l'issue échoue (API GitHub indisponible), le passag
 
 Chaque passage part de la base en ligne. Si elle ne répond pas ou n'est pas lisible, le passage refuse de publier, pour ne pas perdre les enregistrements qu'il aurait repris. Si la base en ligne est réellement abîmée, tous les passages échouent avec le message « Base en ligne illisible ». Pour débloquer, supprimez `contents.json` du dossier `data/` du site de l'IFE sur l'hébergement, par SSH avec le compte principal ou par le gestionnaire de fichiers d'OVH, puis relancez le workflow avec **Run workflow** : il reconstruit la base sans base précédente.
 
-### Réactiver la collecte quotidienne
+### Réactiver la collecte planifiée
 
-GitHub désactive la collecte quotidienne d'un dépôt public qui n'a reçu aucun commit depuis 60 jours. Les collectes au push et à la demande continuent de fonctionner. Pour réactiver la collecte quotidienne : onglet **Actions**, workflow **Collecte de la base**, bouton **Enable workflow**.
+GitHub désactive la collecte planifiée d'un dépôt public qui n'a reçu aucun commit depuis 60 jours. Les collectes au push et à la demande continuent de fonctionner. Pour réactiver la collecte planifiée : onglet **Actions**, workflow **Collecte de la base**, bouton **Enable workflow**.
 
 ### Réglages
 
