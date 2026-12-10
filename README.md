@@ -44,13 +44,13 @@ Aucun autre champ n'est admis. Le format complet est le schéma [`declaration-1.
 
 ### Au déploiement : automatique pour les documents de travail et les policy briefs
 
-Un document de travail (WP) ou un policy brief (PB) se déclare de lui-même quand on le déploie en production avec `ofceweb::deploy()` ou `ofceweb::publish()`. Une fois le déploiement FTP terminé, `ofceweb` lit le manifeste publié, le valide, puis committe la déclaration sur `main`, au nom de la personne qui déploie (commit `Declare <id>`) :
+Un document de travail (WP) ou un policy brief (PB) se déclare de lui-même quand on le déploie en production avec `ofceweb::deploy()` ou `ofceweb::publish()`. Une fois le déploiement terminé, `ofceweb` lit le manifeste publié, le valide, puis committe la déclaration sur `main`, au nom de la personne qui déploie (commit `Declare <id>`) :
 
 - une première publication crée `registry/{annee}/{id}.json`, sous l'année de `date_published` du manifeste ;
 - une nouvelle version d'un WP modifie ce fichier : nouvelle `manifest_url`, nouveau `pdf_url`, nouveaux `declared_at` et `declared_by` ;
 - un redéploiement sans changement d'adresse ne fait aucun commit ;
 - un contenu retiré (`status: retired`) n'est **pas** republié par un redéploiement : on le republie à la main (voir plus bas) ;
-- rien n'est déclaré si le déploiement FTP échoue, ou si le manifeste publié est invalide.
+- rien n'est déclaré si le déploiement échoue, ou si le manifeste publié est invalide.
 
 Ne déclarent **pas** : le staging et GitHub Pages, `render_wp()`/`render_pb()` lancés avec `site2branch = TRUE`, et le workflow `render_and_deploy.yml` lancé depuis l'onglet Actions d'un dépôt de document.
 
@@ -161,10 +161,10 @@ ofceweb::check_authors("authors.yml")
 
 ## La collecte de la base
 
-Le workflow **Collecte de la base** (onglet **Actions**) construit la base des contenus à partir de tout le journal et la publie sur le FTP, à l'adresse publique donnée par la variable `CONTENTS_URL` (voir « Réglages »). Cette adresse ne répond qu'après le premier passage réussi. Il se lance :
+Le workflow **Collecte de la base** (onglet **Actions**) construit la base des contenus à partir de tout le journal et la publie sur l'hébergement, par SSH, à l'adresse publique donnée par la variable `CONTENTS_URL` (voir « Réglages »). Cette adresse ne répond qu'après le premier passage réussi. Il se lance :
 
 - à chaque push sur `main` qui modifie `registry/` ou `authors.yml` : une déclaration, ou une correction du référentiel des auteurs, entre dans la base quelques minutes après son commit (une pull request ne lance pas la collecte, sa fusion oui) ;
-- chaque jour à 06:00 UTC, après le rendu du blog : les nouveaux billets du blog entrent dans la base sans nouvelle déclaration ;
+- quatre fois par jour, à 00:17, 06:17, 12:17 et 18:17 UTC : un nouveau billet du blog entre dans la base au passage suivant, sans nouvelle déclaration. GitHub lance souvent ces passages avec retard, et en saute parfois ; le passage suivant rattrape ;
 - à la demande, par le bouton **Run workflow** du workflow, sans rien saisir.
 
 Chaque passage relit tout le journal et retélécharge tous les manifestes. Un passage réussi remet donc toute la base à jour : il rattrape un passage manqué ou échoué. Deux passages ne tournent jamais en même temps.
@@ -206,18 +206,17 @@ Si seule la mise à jour de l'issue échoue (API GitHub indisponible), le passag
 
 ### Débloquer la collecte quand la base en ligne est corrompue
 
-Chaque passage part de la base en ligne. Si elle ne répond pas ou n'est pas lisible, le passage refuse de publier, pour ne pas perdre les enregistrements qu'il aurait repris. Si la base en ligne est réellement abîmée, tous les passages échouent avec le message « Base en ligne illisible ». Pour débloquer, supprimez `contents.json` du dossier `data/` sur le FTP, puis relancez le workflow avec **Run workflow** : il reconstruit la base sans base précédente.
+Chaque passage part de la base en ligne. Si elle ne répond pas ou n'est pas lisible, le passage refuse de publier, pour ne pas perdre les enregistrements qu'il aurait repris. Si la base en ligne est réellement abîmée, tous les passages échouent avec le message « Base en ligne illisible ». Pour débloquer, supprimez `contents.json` du dossier `data/` du site de l'IFE sur l'hébergement, par SSH avec le compte principal ou par le gestionnaire de fichiers d'OVH, puis relancez le workflow avec **Run workflow** : il reconstruit la base sans base précédente.
 
-### Réactiver la collecte quotidienne
+### Réactiver la collecte planifiée
 
-GitHub désactive la collecte quotidienne d'un dépôt public qui n'a reçu aucun commit depuis 60 jours. Les collectes au push et à la demande continuent de fonctionner. Pour réactiver la collecte quotidienne : onglet **Actions**, workflow **Collecte de la base**, bouton **Enable workflow**.
+GitHub désactive la collecte planifiée d'un dépôt public qui n'a reçu aucun commit depuis 60 jours. Les collectes au push et à la demande continuent de fonctionner. Pour réactiver la collecte planifiée : onglet **Actions**, workflow **Collecte de la base**, bouton **Enable workflow**.
 
 ### Réglages
 
 Le workflow lit ses accès dans les réglages du dépôt (**Settings → Secrets and variables → Actions**), jamais dans un fichier :
 
-- secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` : le compte FTP ;
-- variable `FTP_DATA_DIR` : le dossier de la base, vu depuis la racine du compte FTP, sans `/` au début ni à la fin ;
+- secrets `SSH_USER` et `SSH_KEY` : le compte SSH qui publie la base, `ofceslud-contentdb`, et sa clé privée. Le dossier de ce compte est celui de la base : la base est envoyée dans le dossier où arrive le compte. La clé publique correspondante est dans `.ssh/authorized_keys` de ce dossier. Pour changer de clé, on crée une nouvelle paire, on remplace la clé publique par le compte principal de l'hébergement et la clé privée dans le secret `SSH_KEY` ;
 - variable `CONTENTS_URL` : l'adresse publique de la base ;
 - variable `REPORT_MENTIONS` : les logins GitHub des personnes à prévenir par le rapport de collecte, séparés par des espaces (`xtimbeau autre-login`). Pour prévenir une personne de plus, ajoutez son login : aucun commit n'est nécessaire. Vide, l'issue est tenue à jour sans prévenir personne, et le résumé de chaque passage le signale. Chacun peut aussi suivre l'issue (bouton **Subscribe**) pour en recevoir les commentaires.
 
