@@ -44,13 +44,13 @@ Aucun autre champ n'est admis. Le format complet est le schéma [`declaration-1.
 
 ### Au déploiement : automatique pour les documents de travail et les policy briefs
 
-Un document de travail (WP) ou un policy brief (PB) se déclare de lui-même quand on le déploie en production avec `ofceweb::deploy()` ou `ofceweb::publish()`. Une fois le déploiement FTP terminé, `ofceweb` lit le manifeste publié, le valide, puis committe la déclaration sur `main`, au nom de la personne qui déploie (commit `Declare <id>`) :
+Un document de travail (WP) ou un policy brief (PB) se déclare de lui-même quand on le déploie en production avec `ofceweb::deploy()` ou `ofceweb::publish()`. Une fois le déploiement terminé, `ofceweb` lit le manifeste publié, le valide, puis committe la déclaration sur `main`, au nom de la personne qui déploie (commit `Declare <id>`) :
 
 - une première publication crée `registry/{annee}/{id}.json`, sous l'année de `date_published` du manifeste ;
 - une nouvelle version d'un WP modifie ce fichier : nouvelle `manifest_url`, nouveau `pdf_url`, nouveaux `declared_at` et `declared_by` ;
 - un redéploiement sans changement d'adresse ne fait aucun commit ;
 - un contenu retiré (`status: retired`) n'est **pas** republié par un redéploiement : on le republie à la main (voir plus bas) ;
-- rien n'est déclaré si le déploiement FTP échoue, ou si le manifeste publié est invalide.
+- rien n'est déclaré si le déploiement échoue, ou si le manifeste publié est invalide.
 
 Ne déclarent **pas** : le staging et GitHub Pages, `render_wp()`/`render_pb()` lancés avec `site2branch = TRUE`, et le workflow `render_and_deploy.yml` lancé depuis l'onglet Actions d'un dépôt de document.
 
