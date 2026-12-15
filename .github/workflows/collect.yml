@@ -8,7 +8,7 @@ name: Collecte de la base
 on:
   push:
     branches: [main]
-    paths: ['registry/**', 'authors.yml']
+    paths: ['registry/**', 'authors.yml', 'classement.yml']
   schedule:
     # Toutes les six heures, à 17 minutes après l'heure pour éviter le début
     # d'heure. GitHub lance ces passages en retard, ou en saute : le passage
