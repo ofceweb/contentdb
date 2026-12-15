@@ -2,7 +2,7 @@
 
 Journal des déclarations et référentiel des auteurs de la base des contenus de l'OFCE, du CEPII et de l'IFE.
 
-Chaque contenu publié (document de travail, policy brief, blog, revue…) porte un **manifeste** qui le décrit. Pour qu'il entre dans la base des contenus, on le **déclare** ici : un petit fichier JSON qui donne l'adresse de son manifeste. La collecte lit ce journal, télécharge les manifestes et construit la base. Si la base est perdue, rejouer le journal la reconstruit à l'identique.
+Chaque contenu publié (document de travail, policy brief, blog, revue…) porte un **manifeste** qui le décrit. Pour qu'il entre dans la base des contenus, on le **déclare** ici : un petit fichier JSON qui donne l'adresse de son manifeste. La collecte lit ce journal, télécharge les manifestes et construit la base. Si la base est perdue, rejouer le journal la reconstruit, sauf les contenus dont le manifeste ne répond plus : ceux-là ne se retrouvent que dans les copies de la base (voir « Sauvegardes de la base »).
 
 Le dépôt est public : une déclaration se lit sans jeton, par exemple
 <https://raw.githubusercontent.com/ofceweb/contentdb/main/registry/2026/ofce-wp-2026-6-fr.json>.
