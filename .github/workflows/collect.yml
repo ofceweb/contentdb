@@ -103,16 +103,39 @@ jobs:
           fi
           python3 -c 'import json; print(len(json.load(open("online.json"))), "enregistrements en ligne")'
 
+      # Copie la base publiée dans backups/, à côté de la base, la relit à son
+      # adresse publique et supprime les anciennes copies (voir le README).
+      # Seulement après une publication vérifiée : une base non publiée n'est
+      # pas copiée. Une sauvegarde en échec ne fait pas échouer le passage : la
+      # base est publiée, et le rapport de collecte la signale.
+      - name: Sauvegarder la base
+        id: backup
+        if: steps.verify.outcome == 'success'
+        continue-on-error: true
+        env:
+          CONTENTS_URL: ${{ vars.CONTENTS_URL }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        run: ofceweb::backup_contents_ci("publish/contents.json")
+        shell: Rscript {0}
+
       # Résumé sur la page du passage et issue « Rapport de collecte ». Tourne
       # même après un échec, dès que R et ofceweb sont installés : la base est
-      # publiée seulement si l'étape de vérification a réussi.
+      # publiée seulement si l'étape de vérification a réussi, et sauvegardée
+      # seulement si l'étape de sauvegarde a réussi.
       - name: Rapport de collecte
         if: always() && steps.deps.outcome == 'success'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_MENTIONS: ${{ vars.REPORT_MENTIONS }}
           PUBLISHED: ${{ steps.verify.outcome == 'success' }}
-        run: ofceweb::collect_report_ci("collect-report.json", published = Sys.getenv("PUBLISHED") == "true")
+          BACKED_UP: ${{ steps.backup.outcome == 'success' }}
+        run: |
+          ofceweb::collect_report_ci(
+            "collect-report.json",
+            published = Sys.getenv("PUBLISHED") == "true",
+            backed_up = Sys.getenv("BACKED_UP") == "true"
+          )
         shell: Rscript {0}
 
       # Seule logique du dépôt, faute de R : quand R ou ofceweb n'a pas pu être
