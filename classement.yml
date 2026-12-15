@@ -1,0 +1,54 @@
+# Listes fermées du classement de la base des contenus.
+#
+# LISTE PROVISOIRE : en attendant les listes de l'institut, elle reprend les
+# thèmes les plus fréquents du blog et les zones candidates fr, eu, world.
+# L'institut la remplace par une pull request.
+#
+# themes  : thèmes éditoriaux, valeurs du champ categories des manifestes.
+#           Un thème a un libellé français (fr) et un libellé anglais (en) ;
+#           l'auteur écrit l'un ou l'autre.
+# regions : zones géographiques, valeurs du champ region. Une zone a un code,
+#           celui qu'écrit l'auteur (minuscules sans accents, lettres,
+#           chiffres et tirets), et deux libellés pour l'affichage.
+#
+# La casse et les accents sont ignorés à la comparaison : deux entrées ne
+# peuvent donc pas différer seulement par eux. Le format est décrit dans le
+# README ; le workflow « Contrôle des listes du classement » vérifie chaque
+# modification.
+
+themes:
+  - fr: Conjoncture
+    en: Economic outlook
+  - fr: Emploi
+    en: Employment
+  - fr: Politique budgétaire
+    en: Fiscal policy
+  - fr: Changement climatique
+    en: Climate change
+  - fr: Commerce extérieur
+    en: International trade
+  - fr: Inflation
+    en: Inflation
+  - fr: Inégalités
+    en: Inequality
+  - fr: Environnement
+    en: Environment
+  - fr: Productivité
+    en: Productivity
+  - fr: Fiscalité
+    en: Taxation
+  - fr: Dette publique
+    en: Public debt
+  - fr: Politique monétaire
+    en: Monetary policy
+
+regions:
+  - code: fr
+    fr: France
+    en: France
+  - code: eu
+    fr: Union européenne
+    en: European Union
+  - code: world
+    fr: Monde
+    en: World

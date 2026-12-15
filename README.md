@@ -1,6 +1,6 @@
 # contentdb
 
-Journal des déclarations et référentiel des auteurs de la base des contenus de l'OFCE, du CEPII et de l'IFE.
+Journal des déclarations, référentiel des auteurs et listes du classement de la base des contenus de l'OFCE, du CEPII et de l'IFE.
 
 Chaque contenu publié (document de travail, policy brief, blog, revue…) porte un **manifeste** qui le décrit. Pour qu'il entre dans la base des contenus, on le **déclare** ici : un petit fichier JSON qui donne l'adresse de son manifeste. La collecte lit ce journal, télécharge les manifestes et construit la base. Si la base est perdue, rejouer le journal la reconstruit, sauf les contenus dont le manifeste ne répond plus : ceux-là ne se retrouvent que dans les copies de la base (voir « Sauvegardes de la base »).
 
@@ -159,11 +159,64 @@ Pour lancer le contrôle en local, depuis un clone du dépôt :
 ofceweb::check_authors("authors.yml")
 ```
 
+## Les listes du classement
+
+Le fichier `classement.yml` porte les deux listes fermées qui classent les contenus : les **thèmes** (champ `categories` des manifestes) et les **zones** géographiques (champ `region`). Le site les affiche en étiquettes et par un drapeau, et sa recherche filtre par thème et par zone. La liste en service est provisoire : l'institut la remplace par une pull request.
+
+```yaml
+themes:
+  - fr: Politique budgétaire
+    en: Fiscal policy
+regions:
+  - code: fr
+    fr: France
+    en: France
+```
+
+| Liste | Champ | Contenu |
+|---|---|---|
+| `themes` | `fr` | Obligatoire. Le libellé français du thème. |
+| `themes` | `en` | Obligatoire. Le libellé anglais du thème. Il peut être égal au libellé français (« Agriculture »). |
+| `regions` | `code` | Obligatoire. Le code que l'auteur écrit dans `region` : minuscules sans accents, lettres, chiffres et tirets, en commençant par une lettre (`fr`, `eu`, `world`). |
+| `regions` | `fr`, `en` | Obligatoires. Les libellés de la zone, pour l'affichage. |
+
+Aucun autre champ n'est admis. Le format complet est le schéma [`classement-1.0.json`](https://raw.githubusercontent.com/ofceweb/ofceweb/main/inst/schema/classement-1.0.json) du package `ofceweb`. Les auteurs trouvent la marche à suivre dans l'article « Classer un contenu » d'`ofceweb`.
+
+### Comment une valeur est reconnue
+
+Pour un thème, l'auteur écrit l'un des deux libellés, quelle que soit la langue du contenu ; pour une zone, son code. La comparaison ignore la casse et les accents, et rien d'autre : `politique budgetaire` est reconnu comme « Politique budgétaire », et `FR` comme `fr`, mais une faute de frappe, un pluriel ou un mot en plus rendent la valeur hors liste. Une valeur reconnue est écrite dans la base dans la forme de la liste ; une valeur hors liste y entre telle qu'elle est écrite, et le rapport de collecte la signale.
+
+### Modifier une liste
+
+On modifie `classement.yml` par une pull request :
+
+- **ajouter** une valeur : ajoutez une entrée ;
+- **renommer** un thème : changez son libellé. Les contenus qui portent l'ancien libellé deviennent hors liste, jusqu'à la correction de leur en-tête ;
+- **retirer** une valeur : supprimez l'entrée. Les contenus qui l'emploient deviennent hors liste au passage suivant, et le rapport de collecte les liste ou les compte selon leur date.
+
+À la fusion, la collecte se relance : la base et le rapport suivent la nouvelle liste quelques minutes après. Le rendu suivant d'un document ou d'un billet l'utilise aussi, sans nouvelle version d'`ofceweb`.
+
+### Ce que vérifie le contrôle des listes
+
+À chaque push et à chaque pull request qui modifie `classement.yml`, le workflow **Contrôle des listes du classement** refuse :
+
+- une entrée qui ne respecte pas le format ci-dessus (libellé manquant ou vide, code mal formé, champ inconnu, liste manquante, fichier qui n'est pas du YAML) ;
+- un libellé qui désigne deux thèmes, casse et accents ignorés, qu'il soit français ou anglais ;
+- un code ou un libellé qui désigne deux zones, casse et accents ignorés.
+
+Il rapporte toutes les erreurs ensemble, avec la liste, la position de l'entrée, le champ et le problème. Un commit direct non conforme entre dans `main` : en attendant sa correction, la collecte continue sans toucher aux thèmes ni aux zones, et le passage signale une seule anomalie, dans la section « Classement » du rapport.
+
+Pour lancer le contrôle en local, depuis un clone du dépôt :
+
+```r
+ofceweb::check_classement("classement.yml")
+```
+
 ## La collecte de la base
 
 Le workflow **Collecte de la base** (onglet **Actions**) construit la base des contenus à partir de tout le journal et la publie sur l'hébergement, par SSH, à l'adresse publique donnée par la variable `CONTENTS_URL` (voir « Réglages »). Cette adresse ne répond qu'après le premier passage réussi. Il se lance :
 
-- à chaque push sur `main` qui modifie `registry/` ou `authors.yml` : une déclaration, ou une correction du référentiel des auteurs, entre dans la base quelques minutes après son commit (une pull request ne lance pas la collecte, sa fusion oui) ;
+- à chaque push sur `main` qui modifie `registry/`, `authors.yml` ou `classement.yml` : une déclaration, une correction du référentiel des auteurs ou une modification des listes du classement entre dans la base quelques minutes après son commit (une pull request ne lance pas la collecte, sa fusion oui) ;
 - quatre fois par jour, à 00:17, 06:17, 12:17 et 18:17 UTC : un nouveau billet du blog entre dans la base au passage suivant, sans nouvelle déclaration. GitHub lance souvent ces passages avec retard, et en saute parfois ; le passage suivant rattrape ;
 - à la demande, par le bouton **Run workflow** du workflow, sans rien saisir.
 
@@ -177,7 +230,7 @@ Chaque passage produit un rapport de collecte, qui liste ce qu'il y a à corrige
 - **Sauvegarde en échec** : la base est publiée, mais sa copie dans `data/backups/`, ou le nettoyage des anciennes copies, a échoué (voir « Sauvegardes de la base ») ;
 - **Manifestes et déclarations en erreur** : manifeste injoignable ou invalide, manifeste qui ne porte pas l'`id` de sa déclaration, doublon, déclaration refusée par le contrôle ;
 - **Auteurs non reconnus** : nom absent de `authors.yml`, ou référentiel des auteurs invalide (voir « Corriger un nom non reconnu ») ;
-- **Contenus sans thème** : contenu publié sans `categories`. Ceux publiés depuis 30 jours au plus sont listés un par un ; les plus anciens sont seulement comptés, par type de contenu, pour suivre le classement du stock. La zone géographique (`region`) n'est pas contrôlée : elle est facultative ;
+- **Classement** : contenu publié sans `categories`, ou avec un thème ou une zone hors des listes de `classement.yml` (voir « Les listes du classement »), ou listes invalides. Ceux publiés depuis 30 jours au plus sont listés un par un, avec la valeur en cause ; les plus anciens sont seulement comptés, par type de contenu, pour suivre le classement du stock. Un contenu dont tous les thèmes sont hors liste compte comme hors liste, pas comme sans thème. Une zone absente n'est pas signalée : elle est facultative ;
 - **Autres anomalies** : `parent` qui ne désigne aucun contenu, base précédente illisible.
 
 Chaque ligne nomme le contenu, son fichier de déclaration et le problème, et chaque section dit comment corriger. Une anomalie ne fait pas échouer le passage : un contenu dont le manifeste ne répond pas garde son enregistrement de la base en ligne, ou en est absent s'il n'y était pas.
@@ -190,8 +243,8 @@ Le rapport se lit à deux endroits :
 L'issue ne bouge que quand le rapport change :
 
 - un problème **nouveau**, une base non publiée ou une sauvegarde en échec, ajoute un commentaire qui mentionne les personnes de la variable `REPORT_MENTIONS` : elles reçoivent un e-mail ;
-- un problème **résolu**, ou un contenu sans thème qui passe dans le décompte des plus anciens, met à jour la description, sans commentaire ni e-mail ;
-- quand il ne reste plus aucun problème listé, un commentaire le dit et l'issue est **fermée**, même s'il reste des contenus anciens sans thème ; un problème qui revient la **rouvre** ;
+- un problème **résolu**, ou un contenu sans thème ou hors liste qui passe dans le décompte des plus anciens, met à jour la description, sans commentaire ni e-mail ;
+- quand il ne reste plus aucun problème listé, un commentaire le dit et l'issue est **fermée**, même s'il reste des contenus anciens sans thème ou hors liste ; un problème qui revient la **rouvre** ;
 - une issue fermée à la main alors qu'il reste des problèmes reste fermée tant que le rapport ne change pas ; au premier changement, elle est rouverte et mise à jour, avec un commentaire seulement s'il y a un problème nouveau ;
 - un rapport identique au précédent ne touche pas l'issue : pas d'e-mail chaque jour pour le même problème.
 
