@@ -2,7 +2,7 @@
 
 Journal des déclarations et référentiel des auteurs de la base des contenus de l'OFCE, du CEPII et de l'IFE.
 
-Chaque contenu publié (document de travail, policy brief, blog, revue…) porte un **manifeste** qui le décrit. Pour qu'il entre dans la base des contenus, on le **déclare** ici : un petit fichier JSON qui donne l'adresse de son manifeste. La collecte lit ce journal, télécharge les manifestes et construit la base. Si la base est perdue, rejouer le journal la reconstruit à l'identique.
+Chaque contenu publié (document de travail, policy brief, blog, revue…) porte un **manifeste** qui le décrit. Pour qu'il entre dans la base des contenus, on le **déclare** ici : un petit fichier JSON qui donne l'adresse de son manifeste. La collecte lit ce journal, télécharge les manifestes et construit la base. Si la base est perdue, rejouer le journal la reconstruit, sauf les contenus dont le manifeste ne répond plus : ceux-là ne se retrouvent que dans les copies de la base (voir « Sauvegardes de la base »).
 
 Le dépôt est public : une déclaration se lit sans jeton, par exemple
 <https://raw.githubusercontent.com/ofceweb/contentdb/main/registry/2026/ofce-wp-2026-6-fr.json>.
@@ -174,6 +174,7 @@ Chaque passage relit tout le journal et retélécharge tous les manifestes. Un p
 Chaque passage produit un rapport de collecte, qui liste ce qu'il y a à corriger, section par section :
 
 - **Base non publiée** : le passage n'a pas remplacé la base en ligne (voir plus bas) ;
+- **Sauvegarde en échec** : la base est publiée, mais sa copie dans `data/backups/`, ou le nettoyage des anciennes copies, a échoué (voir « Sauvegardes de la base ») ;
 - **Manifestes et déclarations en erreur** : manifeste injoignable ou invalide, manifeste qui ne porte pas l'`id` de sa déclaration, doublon, déclaration refusée par le contrôle ;
 - **Auteurs non reconnus** : nom absent de `authors.yml`, ou référentiel des auteurs invalide (voir « Corriger un nom non reconnu ») ;
 - **Contenus sans thème** : contenu publié sans `categories`. Ceux publiés depuis 30 jours au plus sont listés un par un ; les plus anciens sont seulement comptés, par type de contenu, pour suivre le classement du stock. La zone géographique (`region`) n'est pas contrôlée : elle est facultative ;
@@ -188,7 +189,7 @@ Le rapport se lit à deux endroits :
 
 L'issue ne bouge que quand le rapport change :
 
-- un problème **nouveau**, ou une base non publiée, ajoute un commentaire qui mentionne les personnes de la variable `REPORT_MENTIONS` : elles reçoivent un e-mail ;
+- un problème **nouveau**, une base non publiée ou une sauvegarde en échec, ajoute un commentaire qui mentionne les personnes de la variable `REPORT_MENTIONS` : elles reçoivent un e-mail ;
 - un problème **résolu**, ou un contenu sans thème qui passe dans le décompte des plus anciens, met à jour la description, sans commentaire ni e-mail ;
 - quand il ne reste plus aucun problème listé, un commentaire le dit et l'issue est **fermée**, même s'il reste des contenus anciens sans thème ; un problème qui revient la **rouvre** ;
 - une issue fermée à la main alors qu'il reste des problèmes reste fermée tant que le rapport ne change pas ; au premier changement, elle est rouverte et mise à jour, avec un commentaire seulement s'il y a un problème nouveau ;
@@ -198,15 +199,31 @@ Ne créez pas d'autre issue à l'étiquette `rapport-de-collecte` : la collecte 
 
 ### Quand un passage échoue
 
-Un passage échoue (croix rouge, e-mail de GitHub à l'auteur du push) seulement quand la base n'a pas pu être publiée. La base en ligne reste alors inchangée, et le passage suivant reprend tout. L'échec est aussi signalé dans l'issue du rapport, avec le lien du passage, une seule fois tant qu'il dure.
+Un passage échoue (croix rouge, e-mail de GitHub à l'auteur du push) seulement quand la base n'a pas pu être publiée. La base en ligne reste alors inchangée, et le passage suivant reprend tout. L'échec est aussi signalé dans l'issue du rapport, avec le lien du passage, une seule fois tant qu'il dure. Une sauvegarde en échec, elle, ne fait pas échouer le passage : la base est publiée, et seule l'issue du rapport la signale.
 
 Si le passage échoue avant même que R et `ofceweb` soient installés (réglage manquant, installation en échec), l'étape « Signaler un échec avant le rapport » ajoute à l'issue un commentaire « Passage échoué avant le rapport », lui aussi une seule fois tant que l'échec dure.
 
 Si seule la mise à jour de l'issue échoue (API GitHub indisponible), le passage est en échec avec le message « Rapport de collecte non mis à jour… La base n'est pas en cause » : la base a bien été publiée, et le passage suivant rattrape le rapport, y compris le commentaire et son e-mail s'ils n'étaient pas partis.
 
+### Sauvegardes de la base
+
+Après chaque publication réussie, l'étape « Sauvegarder la base » copie la base publiée dans le dossier `data/backups/` du site de l'IFE, à côté de la base, sous un nom qui porte la date et l'heure UTC du passage, à la minute : `contents-2026-12-15T0617Z.json` pour un passage du 15/12/2026 à 06:17 UTC. Trier les noms les trie par date. Chaque copie se lit à son adresse, `https://ife.eco/data/backups/contents-2026-12-15T0617Z.json`, mais la liste du dossier n'est pas affichée : on trouve les noms par SSH ou dans le gestionnaire de fichiers d'OVH.
+
+Toutes les copies sont gardées 30 jours. Au-delà, seule la première copie de chaque mois reste, sans limite de durée. Les autres sont supprimées par le passage suivant. Un fichier déposé à la main dans `data/backups/` sous un autre nom n'est jamais supprimé.
+
+Un passage qui ne publie pas la base ne fait pas de copie. Si la copie ou le nettoyage échoue, la base reste publiée et le passage réussit ; le rapport de collecte signale la sauvegarde en échec, puis la retire au premier passage dont la sauvegarde réussit.
+
+#### Remettre en ligne la base d'une date donnée
+
+1. Choisissez la copie : la dernière avant le problème, ou celle d'une date où un contenu figurait encore dans la base.
+2. Copiez-la à la place de `contents.json`, dans le dossier `data/` du site de l'IFE : par SSH avec le compte principal de l'hébergement (`cp backups/contents-2026-12-15T0617Z.json contents.json` depuis le dossier `data/`), ou par le gestionnaire de fichiers d'OVH.
+3. Relancez le workflow avec **Run workflow**.
+
+Le passage relancé part de la base remise en ligne comme base précédente. Il remet à jour tout contenu dont le manifeste répond, et reprend de la copie, tels quels, les contenus dont le manifeste ne répond pas : c'est ce que la copie permet de retrouver. Il ne ramène pas un contenu retiré d'un manifeste qui répond, par exemple un billet retiré du manifeste collectif du blog : ce manifeste remplace tout ce qui venait de lui, et le billet disparaît de nouveau. Un tel contenu reste lisible dans les copies. La base publiée par ce passage est elle-même recopiée, comme toute base publiée : la restauration laisse une trace dans les sauvegardes.
+
 ### Débloquer la collecte quand la base en ligne est corrompue
 
-Chaque passage part de la base en ligne. Si elle ne répond pas ou n'est pas lisible, le passage refuse de publier, pour ne pas perdre les enregistrements qu'il aurait repris. Si la base en ligne est réellement abîmée, tous les passages échouent avec le message « Base en ligne illisible ». Pour débloquer, supprimez `contents.json` du dossier `data/` du site de l'IFE sur l'hébergement, par SSH avec le compte principal ou par le gestionnaire de fichiers d'OVH, puis relancez le workflow avec **Run workflow** : il reconstruit la base sans base précédente.
+Chaque passage part de la base en ligne. Si elle ne répond pas ou n'est pas lisible, le passage refuse de publier, pour ne pas perdre les enregistrements qu'il aurait repris. Si la base en ligne est réellement abîmée, tous les passages échouent avec le message « Base en ligne illisible ». Pour débloquer, remettez à sa place la dernière sauvegarde, comme décrit dans « Remettre en ligne la base d'une date donnée » : le passage relancé réussit sans perdre les contenus dont le manifeste ne répond pas. Ne supprimez pas `contents.json` : un passage sans base précédente perdrait ces contenus.
 
 ### Réactiver la collecte planifiée
 
