@@ -113,6 +113,11 @@ themes:
     en: International organisations
   - fr: Histoire économique
     en: Economic history
+  # Europe et territoires
+  - fr: Construction européenne
+    en: European integration
+  - fr: Territoires
+    en: Regional and local economies
 
 regions:
   - code: fr
