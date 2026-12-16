@@ -344,6 +344,8 @@
   name: Hyacinthe Ravet
 - id: ibrahima-diarra
   name: Ibrahima Diarra
+- id: ismael-ramajo
+  name: Ismaël Ramajo
 - id: italo-colantone
   name: Italo Colantone
 - id: jacopo-staccioli
@@ -397,10 +399,14 @@
   name: Julien Pillot
 - id: juliette-de-pierrebourg
   name: Juliette de Pierrebourg
+- id: justine-pedrono
+  name: Justine Pedrono
 - id: karsten-mau
   name: Karsten Mau
 - id: katrin-hussinger
   name: Katrin Hussinger
+- id: kevin-lefebvre
+  name: Kévin Lefebvre
 - id: lamia-kandil
   name: Lamia Kandil
 - id: lapo-bini
@@ -453,6 +459,8 @@
   name: Maria Enrica Virgillito
 - id: mariana-mazzucato
   name: Mariana Mazzucato
+- id: marie-noelle-lefebvre
+  name: Marie-Noëlle Lefebvre
 - id: mario-holzner
   name: Mario Holzner
 - id: marion-cochard
@@ -550,6 +558,8 @@
   name: Paul Reimers
 - id: pauline-portefaix
   name: Pauline Portefaix
+- id: pauline-wibaux
+  name: Pauline Wibaux
 - id: pawel-wiejski
   name: Paweł Wiejski
 - id: penelope-gelman
