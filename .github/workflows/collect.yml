@@ -91,16 +91,26 @@ jobs:
       # Télécharge la base à son adresse publique, sans cache, et la compare
       # octet par octet au fichier envoyé : un dossier de compte qui ne
       # correspond pas à CONTENTS_URL laisserait en ligne une ancienne base.
+      # L'hébergement peut servir l'ancienne base un instant après l'envoi :
+      # trois essais à 10 secondes d'intervalle, puis la taille et l'empreinte
+      # des deux fichiers dans le journal.
       - name: Vérifier la base en ligne
         id: verify
         env:
           CONTENTS_URL: ${{ vars.CONTENTS_URL }}
         run: |
-          curl --fail --show-error --silent -o online.json "$CONTENTS_URL?run=$GITHUB_RUN_ID"
-          if ! cmp -s online.json publish/contents.json; then
-            echo "::error::La base servie à $CONTENTS_URL n'est pas celle qui vient d'être envoyée. Vérifiez que le dossier du compte SSH_USER correspond à CONTENTS_URL."
-            exit 1
-          fi
+          for essai in 1 2 3; do
+            curl --fail --show-error --silent -o online.json "$CONTENTS_URL?run=$GITHUB_RUN_ID-$essai"
+            cmp -s online.json publish/contents.json && break
+            if [ "$essai" -eq 3 ]; then
+              echo "Envoyée : $(wc -c < publish/contents.json) octets, $(sha256sum < publish/contents.json | cut -c1-16)"
+              echo "En ligne : $(wc -c < online.json) octets, $(sha256sum < online.json | cut -c1-16)"
+              echo "::error::La base servie à $CONTENTS_URL n'est pas celle qui vient d'être envoyée. Vérifiez que le dossier du compte SSH_USER correspond à CONTENTS_URL."
+              exit 1
+            fi
+            echo "Essai $essai : la base en ligne n'est pas encore celle envoyée, nouvel essai dans 10 secondes."
+            sleep 10
+          done
           python3 -c 'import json; print(len(json.load(open("online.json"))), "enregistrements en ligne")'
 
       # Copie la base publiée dans backups/, à côté de la base, la relit à son
