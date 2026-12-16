@@ -1,8 +1,9 @@
 # Listes fermées du classement de la base des contenus.
 #
-# LISTE PROVISOIRE : en attendant les listes de l'institut, elle reprend les
-# thèmes les plus fréquents du blog et les zones candidates fr, eu, world.
-# L'institut la remplace par une pull request.
+# Liste des thèmes arrêtée par l'institut (décembre 2026), établie à partir
+# des catégories du blog (archives et billets Quarto) : proposition de Paul
+# Malliet, ofceweb/ife_webhome#27. Les regroupements en commentaires servent
+# à la lecture seulement : la base ne les utilise pas.
 #
 # themes  : thèmes éditoriaux, valeurs du champ categories des manifestes.
 #           Un thème a un libellé français (fr) et un libellé anglais (en) ;
@@ -17,30 +18,101 @@
 # modification.
 
 themes:
-  - fr: Conjoncture
-    en: Economic outlook
-  - fr: Emploi
-    en: Employment
-  - fr: Politique budgétaire
-    en: Fiscal policy
-  - fr: Changement climatique
-    en: Climate change
-  - fr: Commerce extérieur
-    en: International trade
+  # Macro et conjoncture
+  - fr: Conjoncture et prévisions
+    en: Economic outlook and forecasts
+  - fr: Croissance
+    en: Growth
+  - fr: Crises économiques
+    en: Economic crises
   - fr: Inflation
     en: Inflation
-  - fr: Inégalités
-    en: Inequality
-  - fr: Environnement
-    en: Environment
   - fr: Productivité
     en: Productivity
-  - fr: Fiscalité
-    en: Taxation
+  - fr: Investissement
+    en: Investment
+  - fr: Ménages et consommation
+    en: Households and consumption
+  - fr: "Pouvoir d'achat"
+    en: Purchasing power
+  # Finances publiques
+  - fr: Politique budgétaire
+    en: Fiscal policy
+  - fr: Finances publiques
+    en: Public finance
   - fr: Dette publique
     en: Public debt
+  - fr: Fiscalité
+    en: Taxation
+  # Monnaie et finance
   - fr: Politique monétaire
     en: Monetary policy
+  - fr: "Taux d'intérêt"
+    en: Interest rates
+  - fr: Banques et finance
+    en: Banking and finance
+  # Travail
+  - fr: Emploi
+    en: Employment
+  - fr: Chômage
+    en: Unemployment
+  - fr: Marché du travail
+    en: Labour market
+  - fr: Salaires
+    en: Wages
+  # Social
+  - fr: Inégalités
+    en: Inequalities
+  - fr: Pauvreté
+    en: Poverty
+  - fr: Protection sociale et santé
+    en: Social protection and health
+  - fr: Retraites
+    en: Pensions
+  - fr: Politique familiale
+    en: Family policy
+  - fr: Logement
+    en: Housing
+  - fr: Patrimoine
+    en: Wealth
+  - fr: Genre
+    en: Gender
+  - fr: Démographie
+    en: Demography
+  # Entreprises
+  - fr: Compétitivité
+    en: Competitiveness
+  - fr: Entreprises
+    en: Firms
+  - fr: Politique industrielle
+    en: Industrial policy
+  - fr: Innovation et numérique
+    en: Innovation and digital
+  # Commerce international
+  - fr: Commerce international
+    en: International trade
+  - fr: Balance commerciale
+    en: Trade balance
+  - fr: Taux de change
+    en: Exchange rates
+  - fr: Droits de douane
+    en: Tariffs
+  - fr: Protectionnisme
+    en: Protectionism
+  - fr: Migrations
+    en: Migration
+  # Environnement
+  - fr: Climat et environnement
+    en: Climate and environment
+  - fr: Énergie
+    en: Energy
+  - fr: Agriculture
+    en: Agriculture
+  # Transversal
+  - fr: Organisations internationales
+    en: International organisations
+  - fr: Histoire économique
+    en: Economic history
 
 regions:
   - code: fr
