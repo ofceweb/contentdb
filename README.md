@@ -1,6 +1,6 @@
 # contentdb
 
-Journal des déclarations, référentiel des auteurs et listes du classement de la base des contenus de l'OFCE, du CEPII et de l'IFE.
+Journal des déclarations, référentiel des auteurs et listes du classement de la base des contenus de l'OFCE, du CEPII et de l'IFE, et liste des sites du sitemap unique du site de l'IFE.
 
 Chaque contenu publié (document de travail, policy brief, blog, revue…) porte un **manifeste** qui le décrit. Pour qu'il entre dans la base des contenus, on le **déclare** ici : un petit fichier JSON qui donne l'adresse de son manifeste. La collecte lit ce journal, télécharge les manifestes et construit la base. Si la base est perdue, rejouer le journal la reconstruit, sauf les contenus dont le manifeste ne répond plus : ceux-là ne se retrouvent que dans les copies de la base (voir « Sauvegardes de la base »).
 
@@ -216,7 +216,7 @@ ofceweb::check_classement("classement.yml")
 
 Le workflow **Collecte de la base** (onglet **Actions**) construit la base des contenus à partir de tout le journal et la publie sur l'hébergement, par SSH, à l'adresse publique donnée par la variable `CONTENTS_URL` (voir « Réglages »). Cette adresse ne répond qu'après le premier passage réussi. Il se lance :
 
-- à chaque push sur `main` qui modifie `registry/`, `authors.yml` ou `classement.yml` : une déclaration, une correction du référentiel des auteurs ou une modification des listes du classement entre dans la base quelques minutes après son commit (une pull request ne lance pas la collecte, sa fusion oui) ;
+- à chaque push sur `main` qui modifie `registry/`, `authors.yml`, `classement.yml` ou `sitemaps.yml` : une déclaration, une correction du référentiel des auteurs, une modification des listes du classement ou de la liste des sites du sitemap entre dans la base, ou dans le sitemap, quelques minutes après son commit (une pull request ne lance pas la collecte, sa fusion oui) ;
 - quatre fois par jour, à 00:17, 06:17, 12:17 et 18:17 UTC : un nouveau billet du blog entre dans la base au passage suivant, sans nouvelle déclaration. GitHub lance souvent ces passages avec retard, et en saute parfois ; le passage suivant rattrape ;
 - à la demande, par le bouton **Run workflow** du workflow, sans rien saisir.
 
@@ -228,6 +228,8 @@ Chaque passage produit un rapport de collecte, qui liste ce qu'il y a à corrige
 
 - **Base non publiée** : le passage n'a pas remplacé la base en ligne (voir plus bas) ;
 - **Sauvegarde en échec** : la base est publiée, mais sa copie dans `data/backups/`, ou le nettoyage des anciennes copies, a échoué (voir « Sauvegardes de la base ») ;
+- **Sitemap non mis à jour** : la base est publiée, mais le sitemap unique n'a pas pu être recalculé ou publié ; le sitemap en ligne reste celui du passage précédent (voir « Le sitemap unique ») ;
+- **Sitemap d'un site en erreur** : le sitemap d'un site de `sitemaps.yml` ne répond pas ou est illisible ; le sitemap unique garde les adresses de ce site du passage précédent (voir « Le sitemap unique ») ;
 - **Manifestes et déclarations en erreur** : manifeste injoignable ou invalide, manifeste qui ne porte pas l'`id` de sa déclaration, doublon, déclaration refusée par le contrôle ;
 - **Auteurs non reconnus** : nom absent de `authors.yml`, ou référentiel des auteurs invalide (voir « Corriger un nom non reconnu ») ;
 - **Classement** : contenu publié sans `categories`, ou avec un thème ou une zone hors des listes de `classement.yml` (voir « Les listes du classement »), ou listes invalides. Ceux publiés depuis 30 jours au plus sont listés un par un, avec la valeur en cause ; les plus anciens sont seulement comptés, par type de contenu, pour suivre le classement du stock. Un contenu dont tous les thèmes sont hors liste compte comme hors liste, pas comme sans thème. Une zone absente n'est pas signalée : elle est facultative ;
@@ -242,7 +244,7 @@ Le rapport se lit à deux endroits :
 
 L'issue ne bouge que quand le rapport change :
 
-- un problème **nouveau**, une base non publiée ou une sauvegarde en échec, ajoute un commentaire qui mentionne les personnes de la variable `REPORT_MENTIONS` : elles reçoivent un e-mail ;
+- un problème **nouveau**, une base non publiée, une sauvegarde en échec ou un problème de sitemap, ajoute un commentaire qui mentionne les personnes de la variable `REPORT_MENTIONS` : elles reçoivent un e-mail ;
 - un problème **résolu**, ou un contenu sans thème ou hors liste qui passe dans le décompte des plus anciens, met à jour la description, sans commentaire ni e-mail ;
 - quand il ne reste plus aucun problème listé, un commentaire le dit et l'issue est **fermée**, même s'il reste des contenus anciens sans thème ou hors liste ; un problème qui revient la **rouvre** ;
 - une issue fermée à la main alors qu'il reste des problèmes reste fermée tant que le rapport ne change pas ; au premier changement, elle est rouverte et mise à jour, avec un commentaire seulement s'il y a un problème nouveau ;
@@ -252,7 +254,7 @@ Ne créez pas d'autre issue à l'étiquette `rapport-de-collecte` : la collecte 
 
 ### Quand un passage échoue
 
-Un passage échoue (croix rouge, e-mail de GitHub à l'auteur du push) seulement quand la base n'a pas pu être publiée. La base en ligne reste alors inchangée, et le passage suivant reprend tout. L'échec est aussi signalé dans l'issue du rapport, avec le lien du passage, une seule fois tant qu'il dure. Une sauvegarde en échec, elle, ne fait pas échouer le passage : la base est publiée, et seule l'issue du rapport la signale.
+Un passage échoue (croix rouge, e-mail de GitHub à l'auteur du push) seulement quand la base n'a pas pu être publiée. La base en ligne reste alors inchangée, et le passage suivant reprend tout. L'échec est aussi signalé dans l'issue du rapport, avec le lien du passage, une seule fois tant qu'il dure. Une sauvegarde ou un sitemap en échec, eux, ne font pas échouer le passage : la base est publiée, et seule l'issue du rapport les signale.
 
 Si le passage échoue avant même que R et `ofceweb` soient installés (réglage manquant, installation en échec), l'étape « Signaler un échec avant le rapport » ajoute à l'issue un commentaire « Passage échoué avant le rapport », lui aussi une seule fois tant que l'échec dure.
 
@@ -273,6 +275,34 @@ Un passage qui ne publie pas la base ne fait pas de copie. Si la copie ou le net
 3. Relancez le workflow avec **Run workflow**.
 
 Le passage relancé part de la base remise en ligne comme base précédente. Il remet à jour tout contenu dont le manifeste répond, et reprend de la copie, tels quels, les contenus dont le manifeste ne répond pas : c'est ce que la copie permet de retrouver. Il ne ramène pas un contenu retiré d'un manifeste qui répond, par exemple un billet retiré du manifeste collectif du blog : ce manifeste remplace tout ce qui venait de lui, et le billet disparaît de nouveau. Un tel contenu reste lisible dans les copies. La base publiée par ce passage est elle-même recopiée, comme toute base publiée : la restauration laisse une trace dans les sauvegardes.
+
+### Le sitemap unique
+
+Les moteurs de recherche trouvent toutes les pages du site de l'IFE depuis un seul sitemap, `https://ife.eco/data/sitemap.xml`, déclaré dans `https://ife.eco/robots.txt`. Ce fichier `robots.txt` est écrit par le dépôt `ife_webhome` (`scripts/sitemap.R`) : il autorise tout le site, interdit `/data/` (la base et ses sauvegardes) sauf le sitemap, et déclare le sitemap. Il ne change pas quand le sitemap change.
+
+Après chaque publication réussie, l'étape « Publier le sitemap » le recalcule. C'est un index qui renvoie vers une partie par source, dans `data/sitemaps/` :
+
+- `base.xml` : une adresse par contenu publié de la base, celle de sa page (celle de son PDF pour une publication en PDF seul), datée de sa modification, sinon de sa publication. Une publication entre donc dans le sitemap au passage qui suit sa déclaration, et un contenu retiré (`status: retired`) en sort ;
+- une partie par site de la liste des sites hors base, `sitemaps.yml`, nommée d'après le site (`ofce.xml`, `blog.xml`…) : les adresses du propre sitemap de ce site, pour les pages qui ne sont pas encore dans la base.
+
+Dans toutes les parties, les adresses en `ofce.fr`, `www.ofce.fr`, `ofce.sciences-po.fr` et `www.ofce.sciences-po.fr` sont réécrites sous `https://ife.eco/ofce/`, et une page écrite `…/index.html` devient `…/`. Une adresse n'apparaît qu'une fois : la base passe d'abord, puis les sites dans l'ordre de la liste. Une adresse d'un site qui n'est pas sous `https://ife.eco/`, ou pas sous le dossier de son sitemap, est écartée : c'est la règle des sitemaps, et c'est en général une adresse fausse, qui se corrige dans le dépôt du site. Le nombre d'adresses écartées s'affiche, par site, dans l'étape « Publier le sitemap » du passage. Le 16/12/2026, c'est le cas du nowcast (une adresse, l'accueil de l'OFCE), de la prévision `prev2609` (adresses sans `prev/prev2609/`) et de `webstat` (adresses en `ofce.github.io`) : leurs adresses entreront d'elles-mêmes une fois leur dépôt corrigé.
+
+Si le sitemap d'un site ne répond pas ou est illisible, la partie de ce site garde ses adresses du passage précédent, et le rapport de collecte signale le site. Si l'étape échoue autrement, la base reste publiée, le sitemap en ligne reste celui du passage précédent, et le rapport le signale. Dans les deux cas, le passage réussit, et le signalement disparaît au premier passage où tout répond.
+
+#### La liste des sites hors base
+
+`sitemaps.yml` liste les sites dont les pages ne sont pas encore dans la base, un par élément : `name`, en minuscules, chiffres et tirets, qui donne le nom de sa partie (`base` est réservé), et `url`, l'adresse de son sitemap, sous `https://ife.eco/`. Une modification de la liste, commitée sur `main`, relance la collecte. Une liste invalide fait échouer l'étape « Publier le sitemap », qui en donne la cause, sans toucher au sitemap en ligne.
+
+- **Ajouter un site** : ajoutez un élément avec son nom et l'adresse de son sitemap.
+- **Nouvelle prévision** : remplacez l'adresse de l'élément `prev` par celle du sitemap de la nouvelle prévision, par exemple `https://ife.eco/ofce/prev/prev2701/sitemap.xml`. Gardez le nom `prev`.
+- **Retirer un site dont les contenus sont entrés dans la base** : supprimez son élément. Au passage suivant, sa partie est supprimée, et ses contenus restent dans le sitemap, tirés de la base. Les pages du site qui ne sont pas des contenus de la base (page d'accueil, « À propos »…) en sortent : ne retirez un site que si elles n'ont plus besoin d'être trouvées par les moteurs, ou une fois qu'elles sont dans la base.
+
+#### Soumettre le sitemap aux moteurs de recherche
+
+Ce n'est pas nécessaire : les moteurs lisent `robots.txt`. Pour suivre l'indexation du site, l'institut peut le soumettre lui-même :
+
+- **Google Search Console** (`https://search.google.com/search-console`) : ajoutez la propriété `ife.eco` (vérification par un enregistrement DNS), puis menu **Sitemaps**, saisissez `https://ife.eco/data/sitemap.xml` et cliquez sur **Envoyer** ;
+- **Bing Webmaster Tools** (`https://www.bing.com/webmasters`) : ajoutez le site `https://ife.eco/` (ou importez-le depuis Google Search Console), puis menu **Sitemaps**, **Envoyer un sitemap**, avec la même adresse.
 
 ### Débloquer la collecte quand la base en ligne est corrompue
 
