@@ -8,7 +8,7 @@ name: Collecte de la base
 on:
   push:
     branches: [main]
-    paths: ['registry/**', 'authors.yml', 'classement.yml']
+    paths: ['registry/**', 'authors.yml', 'classement.yml', 'sitemaps.yml']
   schedule:
     # Toutes les six heures, à 17 minutes après l'heure pour éviter le début
     # d'heure. GitHub lance ces passages en retard, ou en saute : le passage
@@ -119,10 +119,28 @@ jobs:
         run: ofceweb::backup_contents_ci("publish/contents.json")
         shell: Rscript {0}
 
+      # Publie le sitemap unique à côté de la base (sitemap.xml et sitemaps/),
+      # tiré de la base et des sites de sitemaps.yml (voir le README).
+      # Seulement après une publication vérifiée. Un sitemap en échec ne fait
+      # pas échouer le passage : la base est publiée, le sitemap en ligne reste
+      # celui du passage précédent, et le rapport de collecte le signale, comme
+      # un site de la liste dont le sitemap ne répond pas.
+      - name: Publier le sitemap
+        id: sitemap
+        if: steps.verify.outcome == 'success'
+        continue-on-error: true
+        env:
+          CONTENTS_URL: ${{ vars.CONTENTS_URL }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        run: ofceweb::sitemap_contents_ci("publish/contents.json", "sitemaps.yml", report = "sitemap-report.json")
+        shell: Rscript {0}
+
       # Résumé sur la page du passage et issue « Rapport de collecte ». Tourne
       # même après un échec, dès que R et ofceweb sont installés : la base est
-      # publiée seulement si l'étape de vérification a réussi, et sauvegardée
-      # seulement si l'étape de sauvegarde a réussi.
+      # publiée seulement si l'étape de vérification a réussi, sauvegardée
+      # seulement si l'étape de sauvegarde a réussi, et son sitemap publié
+      # seulement si l'étape du sitemap a réussi.
       - name: Rapport de collecte
         if: always() && steps.deps.outcome == 'success'
         env:
@@ -130,11 +148,14 @@ jobs:
           REPORT_MENTIONS: ${{ vars.REPORT_MENTIONS }}
           PUBLISHED: ${{ steps.verify.outcome == 'success' }}
           BACKED_UP: ${{ steps.backup.outcome == 'success' }}
+          SITEMAP_OK: ${{ steps.sitemap.outcome == 'success' }}
         run: |
           ofceweb::collect_report_ci(
             "collect-report.json",
             published = Sys.getenv("PUBLISHED") == "true",
-            backed_up = Sys.getenv("BACKED_UP") == "true"
+            backed_up = Sys.getenv("BACKED_UP") == "true",
+            sitemap_ok = Sys.getenv("SITEMAP_OK") == "true",
+            sitemap_report = if (file.exists("sitemap-report.json")) "sitemap-report.json"
           )
         shell: Rscript {0}
 
