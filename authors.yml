@@ -86,6 +86,8 @@
   name: Aurélien Eyquem
 - id: aurelien-saussay
   name: Aurélien Saussay
+- id: auriane-lamine
+  name: Auriane Lamine
 - id: aurore-fransolet
   name: Aurore Fransolet
 - id: aya-elewa
@@ -137,6 +139,8 @@
   name: Cédric Durand
 - id: celine-antonin
   name: Céline Antonin
+- id: chiara-armeni
+  name: Chiara Armeni
 - id: christine-rifflart
   name: Christine Rifflart
 - id: christophe-blot
@@ -254,6 +258,8 @@
   name: Federico Fabio Frattini
 - id: fergus-cumming
   name: Fergus Cumming
+- id: filip-dorssemont
+  name: Filip Dorssemont
 - id: filippo-bontadini
   name: Filippo Bontadini
 - id: filippo-pellegrino
@@ -282,6 +288,8 @@
   name: François Geerolf
 - id: francoise-milewski
   name: Françoise Milewski
+- id: frederic-allemand
+  name: Frédéric Allemand
 - id: frederic-gannon
   name: Frédéric Gannon
 - id: frederic-marty
@@ -358,6 +366,8 @@
   name: Italo Colantone
 - id: jacopo-staccioli
   name: Jacopo Staccioli
+- id: jacques-freyssinet
+  name: Jacques Freyssinet
 - id: jacques-le-cacheux
   name: Jacques Le Cacheux
 - id: jakub-janus
@@ -453,6 +463,8 @@
   name: Majlinda Joxhe
 - id: malak-kandoussi
   name: Malak Kandoussi
+- id: marc-antoine-faure
+  name: Marc-Antoine Faure
 - id: marc-deschamps
   name: Marc Deschamps
 - id: marcelo-pereira
@@ -542,6 +554,8 @@
   name: OFCE
 - id: olga-kuznetsova
   name: Olga Kuznetsova
+- id: olivier-passet
+  name: Olivier Passet
 - id: olof-ejermo
   name: Olof Ejermo
 - id: ombeline-jullien-de-pommerol
@@ -554,6 +568,8 @@
   name: Paloma Péligry
 - id: paolo-barucca
   name: Paolo Barucca
+- id: pascale-vielle
+  name: Pascale Vielle
 - id: patrice-bougette
   name: Patrice Bougette
 - id: patrick-musso
@@ -631,6 +647,8 @@
 - id: sabine-le-bayon
   name: Sabine Le Bayon
   aliases: [Sabine Lebayon]
+- id: sacha-henet
+  name: Sacha Henet
 - id: sandra-daudignon
   name: Sandra Daudignon
 - id: sandra-fronteau
@@ -699,6 +717,8 @@
   name: Thomas Pastore
 - id: tjasa-bjedov
   name: Tjaša Bjedov
+- id: tom-bauler
+  name: Tom Bauler
 - id: tomas-balint
   name: Tomas Balint
 - id: tommaso-faccio
