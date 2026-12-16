@@ -1,0 +1,35 @@
+# Sites hors base : leurs pages entrent dans le sitemap unique
+# (https://ife.eco/data/sitemap.xml) en plus des contenus de la base.
+# Un site par élément : name (minuscules, chiffres et tirets, jamais modifié)
+# et url (adresse de son sitemap, sous https://ife.eco/), et facultatif pages
+# (les seules adresses à reprendre de ce sitemap). Seules les adresses sous le
+# dossier du sitemap sont reprises. Voir « Le sitemap unique » dans le README
+# pour ajouter un site, le retirer quand ses contenus sont dans la base, ou
+# changer l'adresse de la prévision.
+
+# Accueil et pages de l'IFE (dépôt ife_webhome).
+- name: ife
+  url: https://ife.eco/sitemap.xml
+
+# Pages de l'OFCE (dépôt webhome).
+- name: ofce
+  url: https://ife.eco/ofce/sitemap.xml
+
+# Blog de l'OFCE : ses billets sont dans la base, pas ses pages « À propos »
+# et d'accueil en anglais. Seules ces deux pages sont reprises : un billet
+# retiré de la base ne revient pas par le sitemap du blog.
+- name: blog
+  url: https://ife.eco/ofce/blog2024/sitemap.xml
+  pages:
+    - https://ife.eco/ofce/blog2024/about.html
+    - https://ife.eco/ofce/blog2024/index.en.html
+
+- name: nowcast
+  url: https://ife.eco/ofce/nowcast/sitemap.xml
+
+# Prévision courante : l'adresse change à chaque nouvelle prévision.
+- name: prev
+  url: https://ife.eco/ofce/prev/prev2609/sitemap.xml
+
+- name: webstat
+  url: https://ife.eco/ofce/webstat/sitemap.xml
