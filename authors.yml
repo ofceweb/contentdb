@@ -6,18 +6,42 @@
 # ne se renomme jamais. Mode d'emploi : README.md, section « Le référentiel
 # des auteurs ».
 
+- id: abdoulaye-dieye
+  name: Abdoulaye Dieye
+- id: achim-truger
+  name: Achim Truger
+- id: adama-diaw
+  name: Adama Diaw
 - id: adeline-gueret
   name: Adeline Guéret
+- id: agnes-michelot
+  name: Agnès Michelot
+- id: aidan-kane
+  name: Aidan Kane
 - id: aizhan-shorman
   name: Aizhan Shorman
 - id: akshay-juleemun
   name: Akshay Juleemun
+- id: alain-lipietz
+  name: Alain Lipietz
+- id: alain-quinet
+  name: Alain Quinet
+- id: alain-trannoy
+  name: Alain Trannoy
 - id: alais-martin-baillon
   name: Alaïs Martin-Baillon
+- id: alan-kirman
+  name: Alan Kirman
 - id: alberto-cardaci
   name: Alberto Cardaci
 - id: alberto-caruso
   name: Alberto Caruso
+- id: albin-salmon
+  name: Albin Salmon
+- id: alejandra-irigoin
+  name: Alejandra Irigoin
+- id: alessandra-kirsch
+  name: Alessandra Kirsch
 - id: alessandro-caiani
   name: Alessandro Caiani
 - id: alessandro-sapio
@@ -26,26 +50,48 @@
   name: Alessio Moneta
 - id: alex-ferreira
   name: Alex Ferreira
+- id: alexandra-frenod
+  name: Alexandra Frénod
+- id: alexandre-faure
+  name: Alexandre Faure
+- id: alexandre-maitrot-de-la-motte
+  name: Alexandre Maitrot de la Motte
 - id: alexandre-tourbah
   name: Alexandre Tourbah
 - id: alexis-penot
   name: Alexis Penot
+- id: alexis-spire
+  name: Alexis Spire
 - id: alice-schwenninger
   name: Alice Schwenninger
 - id: amel-falah
   name: Amel Falah
+- id: ameni-sallemi-chaabene
+  name: Améni Sallemi Chaabene
 - id: amir-sani
   name: Amir Sani
 - id: amrita-saha
   name: Amrita Saha
 - id: ana-fernandes
   name: Ana Fernandes
+- id: anastasia-iliopoulou-penot
+  name: Anastasia Iliopoulou-Penot
+- id: andre-grjebine
+  name: André Grjebine
 - id: andre-masson
   name: André Masson
+- id: andrea-guido
+  name: Andrea Guido
 - id: andrea-mazzocchetti
   name: Andrea Mazzocchetti
 - id: andrea-roventini
   name: Andrea Roventini
+- id: andrea-teglio
+  name: Andrea Teglio
+- id: andrea-zanini
+  name: Andrea Zanini
+- id: andreas-pyka
+  name: Andreas Pyka
 - id: andrew-filardo
   name: Andrew Filardo
 - id: andrew-watt
@@ -54,26 +100,70 @@
   name: Angelo Secchi
 - id: anissa-saumtally
   name: Anissa Saumtally
+- id: anita-nyberg
+  name: Anita Nyberg
+- id: ann-coenen
+  name: Ann Coenen
 - id: anne-epaulard
   name: Anne Epaulard
+- id: anne-eydoux
+  name: Anne Eydoux
+- id: anne-lavigne
+  name: Anne Lavigne
+- id: anne-marie-guillemard
+  name: Anne-Marie Guillemard
 - id: anne-muller
   name: Anne Muller
+- id: anne-muxel
+  name: Anne Muxel
+- id: anne-solaz
+  name: Anne Solaz
 - id: anne-sophie-alsif
   name: Anne-Sophie Alsif
+- id: annick-kieffer
+  name: Annick Kieffer
+- id: ansgar-rannenberg
+  name: Ansgar Rannenberg
+- id: anthony-rafferty
+  name: Anthony Rafferty
+- id: antoine-bailleux
+  name: Antoine Bailleux
 - id: antoine-bouet
   name: Antoine Bouët
 - id: antoine-dechezlepretre
   name: Antoine Dechezleprêtre
 - id: antoine-lalliard
   name: Antoine Lalliard
+- id: antoine-malezieux
+  name: Antoine Malézieux
 - id: antoine-mandel
   name: Antoine Mandel
 - id: antoine-math
   name: Antoine Math
+- id: antoine-missemer
+  name: Antoine Missemer
 - id: antoine-parent
   name: Antoine Parent
+- id: antoine-reberioux
+  name: Antoine Rebérioux
+- id: antoine-vauchez
+  name: Antoine Vauchez
 - id: antonin-aviat
   name: Antonin Aviat
+- id: antonin-bergeaud
+  name: Antonin Bergeaud
+- id: antonin-pottier
+  name: Antonin Pottier
+- id: antonio-frenda
+  name: Antonio Frenda
+- id: antti-mielonen
+  name: Antti Mielonen
+- id: ariel-emirian
+  name: Ariel Emirian
+- id: arnaud-degorre
+  name: Arnaud Degorre
+- id: arnaud-lechevalier
+  name: Arnaud Lechevalier
 - id: aude-pommeret
   name: Aude Pommeret
 - id: audrey-berry
@@ -90,89 +180,199 @@
   name: Auriane Lamine
 - id: aurore-fransolet
   name: Aurore Fransolet
+- id: axelle-lacan
+  name: Axelle Lacan
 - id: aya-elewa
   name: Aya Elewa
   aliases: [Aya Elawou]
+- id: balthazar-de-vaulchier
+  name: Balthazar de Vaulchier
 - id: basheer-kalash
   name: Basheer Kalash
 - id: basile-grassi
   name: Basile Grassi
+- id: beata-nagy
+  name: Beáta Nagy
+- id: beatrice-dedinger
+  name: Béatrice Dedinger
 - id: becky-maule
   name: Becky Maule
+- id: behrang-shirizadeh
+  name: Behrang Shirizadeh
 - id: benjamin-largier
   name: Benjamin Largier
+- id: benjamin-lojak
+  name: Benjamin Lojak
 - id: benjamin-montmartin
   name: Benjamin Montmartin
+- id: benjamin-weigert
+  name: Benjamin Weigert
 - id: benoit-mojon
   name: Benoit Mojon
 - id: benoit-schmutz
   name: Benoît Schmutz
 - id: benoit-williatte
   name: Benoit Williatte
+- id: berangere-legendre
+  name: Bérangère Legendre
+- id: bernard-baudry
+  name: Bernard Baudry
+- id: bernard-gazier
+  name: Bernard Gazier
+- id: bernard-nguekeng
+  name: Bernard Nguekeng
+- id: bertrand-blancheton
+  name: Bertrand Blancheton
 - id: bertrand-garbinti
   name: Bertrand Garbinti
 - id: bob-rijkers
   name: Bob Rijkers
+- id: boris-gershman
+  name: Boris Gershman
+- id: bruna-ingrao
+  name: Bruna Ingrao
+- id: bruno-amable
+  name: Bruno Amable
 - id: bruno-bjai
   name: Bruno Bjai
+- id: bruno-cautres
+  name: Bruno Cautrès
+- id: bruno-cavalier
+  name: Bruno Cavalier
 - id: bruno-coquet
   name: Bruno Coquet
+- id: bruno-de-moura-fernandes
+  name: Bruno De Moura Fernandes
 - id: bruno-ducoudre
   name: Bruno Ducoudré
+- id: bruno-palier
+  name: Bruno Palier
+- id: bruno-sejourne
+  name: Bruno Séjourné
 - id: bruno-ventelou
   name: Bruno Ventelou
+- id: camille-bedock
+  name: Camille Bedock
 - id: camille-boissel
   name: Camille Boissel
 - id: camille-cornand
   name: Camille Cornand
+- id: camille-landais
+  name: Camille Landais
 - id: carl-grekou
   name: Carl Grekou
+- id: carlos-madeira
+  name: Carlos Madeira
+- id: carole-bonnet
+  name: Carole Bonnet
 - id: caroline-bozou
   name: Caroline Bozou
+- id: caroline-guibet-lafaye
+  name: Caroline Guibet Lafaye
 - id: catherine-doz
   name: Catherine Doz
 - id: catherine-mathieu
   name: Catherine Mathieu
 - id: cecile-bastidon
   name: Cécile Bastidon
+- id: cecile-collinet
+  name: Cécile Collinet
+- id: cecile-couharde
+  name: Cécile Couharde
+- id: cecile-detang-dessendre
+  name: Cécile Détang-Dessendre
+- id: cecilia-garcia-penalosa
+  name: Cecilia García-Peñalosa
 - id: cedric-durand
   name: Cédric Durand
+- id: celia-escribe
+  name: Célia Escribe
 - id: celine-antonin
   name: Céline Antonin
+- id: celine-emond
+  name: Céline Emond
+- id: celine-guivarch
+  name: Céline Guivarch
+- id: cesar-garcia-perez-de-leon
+  name: Cesar Garcia Perez de Leon
+- id: cheikh-tidiane-ndiaye
+  name: Cheikh Tidiane Ndiaye
 - id: chiara-armeni
   name: Chiara Armeni
+- id: chloe-lavest
+  name: Chloé Lavest
+- id: chloe-raffin
+  name: Chloé Raffin
+- id: christian-arnsperger
+  name: Christian Arnsperger
+- id: christian-de-perthuis
+  name: Christian de Perthuis
+- id: christian-pfister
+  name: Christian Pfister
+- id: christian-tagne
+  name: Christian Tagne
 - id: christine-rifflart
   name: Christine Rifflart
+- id: christine-whitehead
+  name: Christine Whitehead
+- id: christoph-paetz
+  name: Christoph Paetz
+- id: christophe-albert
+  name: Christophe Albert
 - id: christophe-blot
   name: Christophe Blot
+- id: christophe-daniel
+  name: Christophe Daniel
+- id: christophe-van-nieuwenhuyze
+  name: Christophe Van Nieuwenhuyze
 - id: claire-labonne
   name: Claire Labonne
+- id: claire-reicher
+  name: Claire Reicher
 - id: clara-le-gallic-ach
   name: Clara Le Gallic-Ach
 - id: clara-leonard
   name: Clara Leonard
 - id: claude-diebolt
   name: Claude Diebolt
+- id: claudia-weinkopf
+  name: Claudia Weinkopf
 - id: claudio-barbieri
   name: Claudio Barbieri
 - id: clemence-briodeau
   name: Clémence Briodeau
 - id: clement-anne
   name: Clément Anne
+- id: clement-carbonnier
+  name: Clément Carbonnier
+- id: clement-dherbecourt
+  name: Clément Dherbécourt
 - id: clement-jaubertie
   name: Clément Jaubertie
+- id: clement-schaff
+  name: Clément Schaff
 - id: come-poirier
   name: Côme Poirier
+- id: corrado-di-guilmi
+  name: Corrado Di Guilmi
+- id: cristian-luca
+  name: Cristian Luca
+- id: cristina-mitaritonna
+  name: Cristina Mitaritonna
 - id: cyrielle-gaglio
   name: Cyrielle Gaglio
 - id: cyril-chalendard
   name: Cyril Chalendard
+- id: cyril-grange
+  name: Cyril Grange
 - id: cyril-jayet
   name: Cyril Jayet
 - id: damien-dussaux
   name: Damien Dussaux
 - id: daniel-puig
   name: Daniel Puig
+- id: daniela-ciccolella
+  name: Daniela Ciccolella
 - id: daniele-giachini
   name: Daniele Giachini
 - id: danielle-schweisguth
@@ -180,6 +380,8 @@
 - id: david-fuller
   name: David Fuller
   aliases: [David L. Fuller]
+- id: david-jacks
+  name: David Jacks
 - id: david-masclet
   name: David Masclet
 - id: david-popp
@@ -188,8 +390,12 @@
   name: Davide Consoli
 - id: davide-romelli
   name: Davide Romelli
+- id: delphine-dero-bugny
+  name: Delphine Dero-Bugny
 - id: demetrio-guzzardi
   name: Demetrio Guzzardi
+- id: demian-panigo
+  name: Demian Panigo
 - id: denis-ferrand
   name: Denis Ferrand
 - id: departement-analyse-prevision
@@ -198,20 +404,49 @@
 - id: departement-innovation-concurrence
   name: Département Innovation et concurrence
   aliases: [DRIC]
+- id: desire-avom
+  name: Désiré Avom
 - id: diane-giroud
   name: Diane Giroud
+- id: didier-blanchet
+  name: Didier Blanchet
+- id: dilruba-karim
+  name: Dilruba Karim
+- id: domenico-delli-gatti
+  name: Domenico Delli Gatti
+- id: dominik-rumpf
+  name: Dominik Rumpf
 - id: dominique-bianco
   name: Dominique Bianco
+- id: dominique-bourg
+  name: Dominique Bourg
+- id: dominique-durant
+  name: Dominique Durant
+- id: dominique-hoorens
+  name: Dominique Hoorens
+- id: dominique-perrut
+  name: Dominique Perrut
+- id: donatella-strangio
+  name: Donatella Strangio
+- id: dorian-roucher
+  name: Dorian Roucher
+- id: dorothee-charlier
+  name: Dorothée Charlier
 - id: duc-thi-luu
   name: Duc Thi Luu
 - id: edgar-aubisse
   name: Edgar Aubisse
 - id: edgar-carpentier-charlety
   name: Edgar Carpentier-Charléty
+- id: edmund-s-phelps
+  name: Edmund S. Phelps
+  aliases: [E. S. Phelps]
 - id: edouard-challe
   name: Édouard Challe
 - id: edouard-gaudot
   name: Édouard Gaudot
+- id: edouard-tetreau
+  name: Edouard Tétreau
 - id: edward-lorenz
   name: Edward Lorenz
 - id: ekaterina-pirozhkova
@@ -220,8 +455,12 @@
   name: Elena Verdolini
 - id: elie-cohen
   name: Elie Cohen
+- id: elinor-ostrom
+  name: Elinor Ostrom
 - id: elisa-palagi
   name: Elisa Palagi
+- id: elise-tenret
+  name: Élise Tenret
 - id: elliot-aurissergues
   name: Elliot Aurissergues
 - id: elma-hadzic
@@ -230,28 +469,72 @@
   name: Eloi Laurent
 - id: elsa-feltz
   name: Elsa Feltz
+- id: elsa-fornero
+  name: Elsa Fornero
 - id: emanuele-russo
   name: Emanuele Russo
+- id: emilia-pezzolla
+  name: Emilia Pezzolla
+- id: emiliano-grossman
+  name: Emiliano Grossman
+- id: emilie-laffiteau
+  name: Emilie Laffiteau
 - id: emma-laveissiere
   name: Emma Laveissière
 - id: emmanuel-combe
   name: Emmanuel Combe
+- id: emmanuel-combet
+  name: Emmanuel Combet
+- id: emmanuel-jessua
+  name: Emmanuel Jessua
+- id: emmanuel-petit
+  name: Emmanuel Petit
+- id: emmanuel-saez
+  name: Emmanuel Saez
+- id: emmanuelle-deglaire
+  name: Emmanuelle Deglaire
 - id: emmanuelle-faure
   name: Emmanuelle Faure
+- id: emmanuelle-fromont
+  name: Emmanuelle Fromont
+- id: enrico-letta
+  name: Enrico Letta
+- id: eoin-tennisman
+  name: Eoin Tennisman
+- id: eric-guerci
+  name: Eric Guerci
 - id: eric-heyer
   name: Eric Heyer
+- id: erik-bjoersted
+  name: Erik Bjoersted
 - id: erika-kraemer-mbula
   name: Erika Kraemer-Mbula
+- id: esa-jokivuolle
+  name: Esa Jokivuolle
+- id: etienne-espagne
+  name: Etienne Espagne
 - id: etienne-farvaque
   name: Etienne Farvaque
+- id: etienne-wasmer
+  name: Etienne Wasmer
+- id: eva-fodor
+  name: Éva Fodor
+- id: evelyn-herrmann
+  name: Evelyn Herrmann
 - id: evens-salies
   name: Evens Salies
+- id: ewa-miklaszewska
+  name: Ewa Miklaszewska
 - id: fabien-labondance
   name: Fabien Labondance
 - id: fabio-vanni
   name: Fabio Vanni
 - id: fabrice-larat
   name: Fabrice Larat
+- id: fabrice-nguegang
+  name: Fabrice Nguegang
+- id: fabrizio-patriarca
+  name: Fabrizio Patriarca
 - id: fatemeh-bakhtiari
   name: Fatemeh Bakhtiari
 - id: federico-fabio-frattini
@@ -266,16 +549,22 @@
   name: Filippo Pellegrino
 - id: fipaddict
   name: Fipaddict
+- id: florence-jany-catrice
+  name: Florence Jany-Catrice
 - id: florence-jusot
   name: Florence Jusot
 - id: florence-legros
   name: Florence Legros
+- id: florent-facq
+  name: Florent Facq
 - id: floriana-cerniglia
   name: Floriana Cerniglia
 - id: francesca-chiaromonte
   name: Francesca Chiaromonte
 - id: francesco-lamperti
   name: Francesco Lamperti
+- id: francesco-martucci
+  name: Francesco Martucci
 - id: francesco-rentocchini
   name: Francesco Rentocchini
 - id: francesco-saraceno
@@ -284,20 +573,48 @@
   name: Francesco Toni
 - id: francesco-vona
   name: Francesco Vona
+- id: franciscos-koutentakis
+  name: Franciscos Koutentakis
+- id: franck-nadaud
+  name: Franck Nadaud
+- id: franck-portier
+  name: Franck Portier
+- id: francois-cabau
+  name: François Cabau
+- id: francois-cusin
+  name: François Cusin
+- id: francois-dubet
+  name: François Dubet
+- id: francois-duhen
+  name: François Duhen
 - id: francois-geerolf
   name: François Geerolf
+- id: francois-langot
+  name: François Langot
+- id: francois-legendre
+  name: François Legendre
+- id: francois-metivier
+  name: François Métivier
+- id: francois-xavier-devetter
+  name: François-Xavier Devetter
 - id: francoise-milewski
   name: Françoise Milewski
 - id: frederic-allemand
   name: Frédéric Allemand
 - id: frederic-gannon
   name: Frédéric Gannon
+- id: frederic-lordon
+  name: Frédéric Lordon
 - id: frederic-marty
   name: Frédéric Marty
 - id: frederic-reynes
   name: Frédéric Reynès
 - id: frederique-bec
   name: Frédérique Bec
+- id: frederique-cerisier
+  name: Frédérique Cerisier
+- id: frederique-nortier-ribordy
+  name: Frédérique Nortier-Ribordy
 - id: frederique-savignac
   name: Frédérique Savignac
 - id: gael-callonnec
@@ -306,14 +623,26 @@
   name: Ganesh Viswanath-Natraj
 - id: gautier-lenfant
   name: Gautier Lenfant
+- id: georg-feigl
+  name: Georg Feigl
 - id: geraldine-bocqueho
   name: Géraldine Bocqueho
 - id: gerard-cornilleau
   name: Gérard Cornilleau
+- id: gerard-maarek
+  name: Gérard Maarek
+- id: gerd-krumeich
+  name: Gerd Krumeich
 - id: gianluca-pallante
   name: Gianluca Pallante
+- id: gilbert-cette
+  name: Gilbert Cette
 - id: gilles-le-garrec
   name: Gilles Le Garrec
+- id: gilles-rotillon
+  name: Gilles Rotillon
+- id: gilles-vergnon
+  name: Gilles Vergnon
 - id: giorgio-fagiolo
   name: Giorgio Fagiolo
 - id: giovanni-dosi
@@ -325,14 +654,22 @@
 - id: gissela-landa
   name: Gissela Landa
   aliases: [Gissela Landa Rivera]
+- id: gregory-marlier
+  name: Grégory Marlier
+- id: gregory-ponthiere
+  name: Gregory Ponthiere
 - id: gregory-verdugo
   name: Grégory Verdugo
 - id: guido-traficante
   name: Guido Traficante
 - id: guilhem-tabarly
   name: Guilhem Tabarly
+- id: guilherme-magacho
+  name: Guilherme Magacho
 - id: guillaume-allegre
   name: Guillaume Allègre
+- id: guillaume-berard
+  name: Guillaume Bérard
 - id: guillaume-chapelle
   name: Guillaume Chapelle
 - id: guillaume-corlay
@@ -341,57 +678,154 @@
   name: Guillaume Daudin
 - id: guillaume-dolle
   name: Guillaume Dollé
+- id: guillaume-sacriste
+  name: Guillaume Sacriste
+- id: guillaume-tchoffo-talla
+  name: Guillaume Tchoffo Talla
+- id: guillaume-vallet
+  name: Guillaume Vallet
+- id: guo-bai
+  name: Guo Bai
+- id: gustav-horn
+  name: Gustav Horn
+  aliases: [Gustav A. Horn]
 - id: hadrien-camatte
   name: Hadrien Camatte
+- id: harmen-lehment
+  name: Harmen Lehment
+- id: hasan-doluca
+  name: Hasan Doluca
+- id: heikki-oksanen
+  name: Heikki Oksanen
+- id: helene-joinet
+  name: Hélène Joinet
 - id: helene-perivier
   name: Hélène Périvier
+- id: henner-will
+  name: Henner Will
 - id: henri-sterdyniak
   name: Henri Sterdyniak
+- id: herve-guyomard
+  name: Hervé Guyomard
 - id: herve-peleraux
   name: Hervé Péléraux
   aliases: [Hervé Péléreaux]
+- id: hippolyte-cediey
+  name: Hippolyte Cédiey
+- id: hippolyte-d-albis
+  name: Hippolyte d'Albis
 - id: hippolyte-dervaux
   name: Hippolyte Dervaux
 - id: houssein-guimbard
   name: Houssein Guimbard
+- id: hubert-escaith
+  name: Hubert Escaith
+- id: hubert-gabrisch
+  name: Hubert Gabrisch
 - id: hubert-kempf
   name: Hubert Kempf
+- id: hugo-rojas-romagosa
+  name: Hugo Rojas-Romagosa
 - id: hyacinthe-ravet
   name: Hyacinthe Ravet
 - id: ibrahima-diarra
   name: Ibrahima Diarra
+- id: ibrahima-gacko
+  name: Ibrahima Gacko
+- id: ilkka-kiema
+  name: Ilkka Kiema
+- id: imola-streho
+  name: Imola Streho
+- id: iris-guezennec
+  name: Iris Guezennec
 - id: ismael-ramajo
   name: Ismaël Ramajo
 - id: italo-colantone
   name: Italo Colantone
 - id: jacopo-staccioli
   name: Jacopo Staccioli
+- id: jacques-barthelemy
+  name: Jacques Barthélémy
 - id: jacques-freyssinet
   name: Jacques Freyssinet
 - id: jacques-le-cacheux
   name: Jacques Le Cacheux
+- id: jacques-levy
+  name: Jacques Lévy
+- id: jacques-mazier
+  name: Jacques Mazier
+- id: jacques-pelletan
+  name: Jacques Pelletan
 - id: jakub-janus
   name: Jakub Janus
+- id: jamel-saadaoui
+  name: Jamel Saadaoui
+- id: james-k-boyce
+  name: James K. Boyce
+- id: jan-kochanowski
+  name: Jan Kochanowski
+- id: jari-eloranta
+  name: Jari Eloranta
+- id: jari-ojala
+  name: Jari Ojala
+- id: jasper-lukkezen
+  name: Jasper Lukkezen
+- id: javier-cuenca-esteban
+  name: Javier Cuenca-Esteban
 - id: javier-ortega
   name: Javier Ortega
+- id: jean-alain-heraud
+  name: Jean-Alain Heraud
 - id: jean-belin
   name: Jean Belin
+- id: jean-brieux-delbos
+  name: Jean-Brieux Delbos
+- id: jean-charles-hourcade
+  name: Jean-Charles Hourcade
 - id: jean-christian-tisserand
   name: Jean-Christian Tisserand
+- id: jean-claude-prager
+  name: Jean-Claude Prager
 - id: jean-jouzel
   name: Jean Jouzel
+- id: jean-laurent-viviani
+  name: Jean-Laurent Viviani
 - id: jean-luc-gaffard
   name: Jean-Luc Gaffard
+- id: jean-luc-tavernier
+  name: Jean-Luc Tavernier
 - id: jean-marcel-jeanneney
   name: Jean-Marcel Jeanneney
+- id: jean-michel-cayla
+  name: Jean-Michel Cayla
+- id: jean-michel-six
+  name: Jean-Michel Six
+- id: jean-pascal-gayant
+  name: Jean-Pascal Gayant
 - id: jean-paul-fitoussi
   name: Jean-Paul Fitoussi
+- id: jean-paul-pollin
+  name: Jean-Paul Pollin
 - id: jean-philippe-bertocchio
   name: Jean-Philippe Bertocchio
+- id: jean-philippe-nicolai
+  name: Jean-Philippe Nicolaï
+- id: jean-pierre-dedieu
+  name: Jean-Pierre Dedieu
+- id: jean-pierre-petit
+  name: Jean-Pierre Petit
+- id: jean-pierre-schaefer
+  name: Jean-Pierre Schaefer
 - id: jenny-helstroffer
   name: Jenny Helstroffer
+- id: jeremy-pierre
+  name: Jérémy Pierre
+- id: jeroen-van-der-vliet
+  name: Jeroen van der Vliet
 - id: jerome-clech
   name: Jérôme Clech
+- id: jerome-coffinet
+  name: Jérôme Coffinet
 - id: jerome-creel
   name: Jérôme Creel
 - id: jerome-hericourt
@@ -400,53 +834,149 @@
   name: Jérôme Wittwer
 - id: jessica-coria
   name: Jessica Coria
+- id: jesus-castillo
+  name: Jésus Castillo
+- id: jesus-herell-nze-obame
+  name: Jesus Herell Nze Obame
+- id: jill-rubery
+  name: Jill Rubery
 - id: jin-wang
   name: Jin Wang
+- id: jinxue-hu
+  name: Jinxue Hu
+- id: joaquim-oliveira-martins
+  name: Joaquim Oliveira Martins
+- id: joel-zaffran
+  name: Joël Zaffran
 - id: johanna-deperi
   name: Johanna Deperi
+- id: john-fitzgerald
+  name: John FitzGerald
+- id: jonas-anne-braun
+  name: Jonas Anne-Braun
 - id: jonas-kaiser
   name: Jonas Kaiser
 - id: jonathan-goupille-lebret
   name: Jonathan Goupille-Lebret
+- id: jorge-carrera
+  name: Jorge Carrera
+- id: jose-reis
+  name: José Reis
 - id: joseph-stiglitz
   name: Joseph Stiglitz
   aliases: [Joseph E. Stiglitz]
+- id: juan-s-mora-sanguinetti
+  name: Juan S. Mora-Sanguinetti
+- id: julie-valentin
+  name: Julie Valentin
 - id: julien-jacob
   name: Julien Jacob
+- id: julien-navaux
+  name: Julien Navaux
+- id: julien-pellefigue
+  name: Julien Pellefigue
 - id: julien-pillot
   name: Julien Pillot
 - id: juliette-de-pierrebourg
   name: Juliette de Pierrebourg
 - id: justine-pedrono
   name: Justine Pedrono
+- id: karen-maguire
+  name: Karen Maguire
+- id: kari-e-o-alho
+  name: Kari E. O. Alho
+- id: karine-briard
+  name: Karine Briard
+- id: karine-onfroy
+  name: Karine Onfroy
 - id: karsten-mau
   name: Karsten Mau
+- id: karsten-staehr
+  name: Karsten Staehr
+- id: katarzyna-mikolajczyk
+  name: Katarzyna Mikolajczyk
+- id: katheline-schubert
+  name: Katheline Schubert
+- id: katja-rietzler
+  name: Katja Rietzler
 - id: katrin-hussinger
   name: Katrin Hussinger
+- id: kevin-bernard
+  name: Kevin Bernard
 - id: kevin-lefebvre
   name: Kévin Lefebvre
+- id: kim-antunez
+  name: Kim Antunez
+- id: klaus-weber
+  name: Klaus Weber
+- id: klemens-kaps
+  name: Klemens Kaps
+- id: kouakou-constant-ouattara
+  name: Kouakou Constant Ouattara
+- id: kymble-christophe
+  name: Kymble Christophe
 - id: lamia-kandil
   name: Lamia Kandil
 - id: lapo-bini
   name: Lapo Bini
+- id: lars-andersen
+  name: Lars Andersen
+- id: laure-baratgin
+  name: Laure Baratgin
+- id: laure-clement-wilz
+  name: Laure Clément-Wilz
 - id: laurence-rioux
   name: Laurence Rioux
+- id: laurent-clavel
+  name: Laurent Clavel
+- id: laurent-davezies
+  name: Laurent Davezies
 - id: laurent-ferrara
   name: Laurent Ferrara
+- id: laurent-georgeault
+  name: Laurent Georgeault
+- id: laurent-soulat
+  name: Laurent Soulat
+- id: lauri-karvonen
+  name: Lauri Karvonen
+- id: le-monde
+  name: Le Monde
 - id: leo-aparisi-de-lannoy
   name: Léo Aparisi de Lannoy
+- id: leo-charles
+  name: Léo Charles
+- id: leo-vigny
+  name: Léo Vigny
 - id: leonardo-ciambezi
   name: Leonardo Ciambezi
 - id: leonardo-ghezzi
   name: Leonardo Ghezzi
+- id: liliane-bonnal
+  name: Liliane Bonnal
 - id: lilit-popoyan
   name: Lilit Popoyan
+- id: linda-bouchkara
+  name: Linda Bouchkara
 - id: lionel-nesta
   name: Lionel Nesta
+- id: lise-peragin
+  name: Lise Peragin
 - id: loic-charles
   name: Loïc Charles
+- id: louis-andre-vallet
+  name: Louis-André Vallet
+- id: louis-georges-soler
+  name: Louis-Georges Soler
+- id: louise-haran
+  name: Louise Haran
+- id: louise-kessler
+  name: Louise Kessler
+- id: luc-arrondel
+  name: Luc Arrondel
 - id: luca-fontanelli
   name: Luca Fontanelli
+- id: lucas-perez
+  name: Lucas Pérez
 - id: lucas-symons
   name: Lucas Symons
 - id: lucia-sequeira
@@ -455,80 +985,188 @@
   name: Lucrezia Reichlin
 - id: ludovic-dibiaggio
   name: Ludovic Dibiaggio
+- id: ludovic-subran
+  name: Ludovic Subran
+- id: luisa-piccinno
+  name: Luisa Piccinno
 - id: luiz-awazu-pereira-da-silva
   name: Luiz Awazu Pereira da Silva
+- id: luiz-de-mello
+  name: Luiz de Mello
+- id: madeleine-andreff
+  name: Madeleine Andreff
 - id: magali-dauvin
   name: Magali Dauvin
+- id: mahdi-ben-jelloul
+  name: Mahdi Ben Jelloul
 - id: majlinda-joxhe
   name: Majlinda Joxhe
+- id: makram-bellalah
+  name: Makram Bellalah
 - id: malak-kandoussi
   name: Malak Kandoussi
+- id: malgorzata-pawlowska
+  name: Malgorzata Pawlowska
+- id: malte-hubner
+  name: Malte Hübner
+- id: mamadou-diop
+  name: Mamadou Diop
+- id: manuel-bonucchi
+  name: Manuel Bonucchi
 - id: marc-antoine-faure
   name: Marc-Antoine Faure
+- id: marc-de-basquiat
+  name: Marc de Basquiat
 - id: marc-deschamps
   name: Marc Deschamps
+- id: marc-raffinot
+  name: Marc Raffinot
+- id: marcelle-meppe
+  name: Marcelle Meppe
+- id: marcello-messori
+  name: Marcello Messori
 - id: marcelo-pereira
   name: Marcelo Pereira
   aliases: [Marcelo C. Pereira]
+- id: marco-raberto
+  name: Marco Raberto
 - id: marcos-herrera
   name: Marcos Herrera
 - id: marek-dabrowski
   name: Marek Dąbrowski
   aliases: [Marek A. Dąbrowski]
+- id: mareva-sabatier
+  name: Mareva Sabatier
+- id: margit-schratzenstaller
+  name: Margit Schratzenstaller
+- id: maria-cristina-moreira
+  name: Maria Cristina Moreira
 - id: maria-enrica-virgillito
   name: Maria Enrica Virgillito
+- id: maria-jepsen
+  name: Maria Jepsen
+- id: maria-karamessini
+  name: Maria Karamessini
 - id: mariana-mazzucato
   name: Mariana Mazzucato
+- id: marie-benedicte-vincent
+  name: Marie-Bénédicte Vincent
+- id: marie-duru-bella
+  name: Marie Duru-Bella
+- id: marie-laure-basilien-gainche
+  name: Marie-Laure Basilien-Gainche
 - id: marie-noelle-lefebvre
   name: Marie-Noëlle Lefebvre
+- id: marine-raffray
+  name: Marine Raffray
+- id: mario-amendola
+  name: Mario Amendola
 - id: mario-holzner
   name: Mario Holzner
 - id: marion-cochard
   name: Marion Cochard
+- id: marion-gaspard
+  name: Marion Gaspard
+- id: marion-leturcq
+  name: Marion Leturcq
+- id: mark-smith
+  name: Mark Smith
+- id: markus-marterbauer
+  name: Markus Marterbauer
+- id: martin-plodt
+  name: Martin Plödt
 - id: martin-souchier
   name: Martin Souchier
+- id: martina-lawless
+  name: Martina Lawless
 - id: massimo-amato
   name: Massimo Amato
+- id: massimo-egidi
+  name: Massimo Egidi
+- id: mathieu-bunel
+  name: Mathieu Bunel
+- id: mathieu-grenet
+  name: Mathieu Grenet
 - id: mathieu-plane
   name: Mathieu Plane
+- id: mathilde-guergoat-lariviere
+  name: Mathilde Guergoat-Larivière
 - id: mathilde-le-moigne
   name: Mathilde Le Moigne
+- id: mathilde-lemoine
+  name: Mathilde Lemoine
 - id: matteo-coronese
   name: Matteo Coronese
+- id: matthias-schnetzer
+  name: Matthias Schnetzer
 - id: matthieu-tarbe
   name: Matthieu Tarbé
+- id: matti-viren
+  name: Matti Viren
 - id: mattia-guerini
   name: Mattia Guerini
   aliases: [Mattia Guerin]
+- id: maud-aigle
+  name: Maud Aigle
 - id: maurizio-iacopetta
   name: Maurizio Iacopetta
 - id: mauro-caselli
   name: Mauro Caselli
+- id: mauro-gallegati
+  name: Mauro Gallegati
 - id: mauro-napoletano
   name: Mauro Napoletano
 - id: maxime-parodi
   name: Maxime Parodi
+- id: maylis-avaro
+  name: Maylis Avaro
 - id: mehdi-el-herradi
   name: Mehdi El Herradi
 - id: meriem-hamdi-cherif
   name: Meriem Hamdi-Cherif
+- id: michael-ash
+  name: Michael Ash
 - id: michael-devereux
   name: Michael Devereux
   aliases: [Michael B. Devereux]
+- id: michael-sicsic
+  name: Michaël Sicsic
+- id: michel-aglietta
+  name: Michel Aglietta
 - id: michel-forse
   name: Michel Forsé
 - id: michel-fouquin
   name: Michel Fouquin
+- id: michel-grossetti
+  name: Michel Grossetti
 - id: michel-guillard
   name: Michel Guillard
+- id: michele-bee
+  name: Michele Bee
+- id: michele-catalano
+  name: Michele Catalano
 - id: michele-pezzoni
   name: Michele Pezzoni
 - id: michele-raitano
   name: Michele Raitano
+- id: mika-vidlund
+  name: Mika Vidlund
+- id: milan-bouchet-valat
+  name: Milan Bouchet-Valat
+- id: mireille-chiroleu-assouline
+  name: Mireille Chiroleu-Assouline
 - id: mireille-elbaum
   name: Mireille Elbaum
+- id: miriam-rehm
+  name: Miriam Rehm
 - id: mohamed-keita
   name: Mohamed Keita
+- id: monica-brezzi
+  name: Monica Brezzi
+- id: monica-ferrari
+  name: Monica Ferrari
+- id: montassar-zayati
+  name: Montassar Zayati
 - id: montserrat-botey
   name: Montserrat Botey
 - id: muriel-pucci
@@ -536,50 +1174,126 @@
   aliases: [Muriel Pucci]
 - id: nadine-massard
   name: Nadine Massard
+- id: nathalie-berthomier
+  name: Nathalie Berthomier
+- id: nathalie-chusseau
+  name: Nathalie Chusseau
 - id: nathalie-havet
   name: Nathalie Havet
+- id: nicola-brandt
+  name: Nicola Brandt
 - id: nicola-viegi
   name: Nicola Viegi
+- id: nicolas-delalande
+  name: Nicolas Delalande
+- id: nicolas-fremeaux
+  name: Nicolas Frémeaux
 - id: nicolas-lepage-saucier
   name: Nicolas Lepage-Saucier
 - id: nicolas-leron
   name: Nicolas Leron
+- id: nicolas-scelles
+  name: Nicolas Scelles
+- id: nicolas-taconet
+  name: Nicolas Taconet
+- id: nicolas-veron
+  name: Nicolas Véron
 - id: nicolas-yol
   name: Nicolas Yol
+- id: niels-storm-knigge
+  name: Niels Storm Knigge
+- id: niko-vaananen
+  name: Niko Väänänen
+- id: nilam-de-oliveira-gill
+  name: Nilam De Oliveira-Gill
+- id: noemie-houard
+  name: "Noémie Houard"
 - id: oceane-blomme
   name: Océane Blomme
 - id: odile-chagny
   name: Odile Chagny
 - id: ofce
   name: OFCE
+- id: olfa-alouini
+  name: Olfa Alouini
 - id: olga-kuznetsova
   name: Olga Kuznetsova
+- id: olivier-blanchard
+  name: Olivier Blanchard
+- id: olivier-bouba-olga
+  name: Olivier Bouba-Olga
+- id: olivier-galland
+  name: Olivier Galland
+- id: olivier-garnier
+  name: Olivier Garnier
+- id: olivier-godard
+  name: Olivier Godard
+- id: olivier-guillot
+  name: Olivier Guillot
 - id: olivier-passet
   name: Olivier Passet
+- id: olivier-rozenberg
+  name: Olivier Rozenberg
+- id: olivier-vigna
+  name: Olivier Vigna
 - id: olof-ejermo
   name: Olof Ejermo
+- id: omar-diouf
+  name: Omar Diouf
 - id: ombeline-jullien-de-pommerol
   name: Ombeline Jullien de Pommerol
 - id: oswaldo-morales-napoles
   name: Oswaldo Morales-Nápoles
+- id: paavo-suni
+  name: Paavo Suni
 - id: pablo-aguilar-perez
   name: Pablo Aguilar Pérez
 - id: paloma-peligry
   name: Paloma Péligry
+- id: pamfili-antipa
+  name: Pamfili Antipa
+- id: paola-monperrus-veroni
+  name: Paola Monperrus-Veroni
+- id: paolo-avner
+  name: Paolo Avner
 - id: paolo-barucca
   name: Paolo Barucca
+- id: paolo-onofri
+  name: Paolo Onofri
+- id: pascal-favard
+  name: Pascal Favard
+- id: pascal-gillon
+  name: Pascal Gillon
 - id: pascale-vielle
   name: Pascale Vielle
 - id: patrice-bougette
   name: Patrice Bougette
+- id: patrick-artus
+  name: Patrick Artus
+- id: patrick-cohendet
+  name: Patrick Cohendet
+- id: patrick-llerena
+  name: Patrick Llerena
+- id: patrick-messerlin
+  name: Patrick Messerlin
 - id: patrick-musso
   name: Patrick Musso
+- id: patrick-walsh
+  name: Patrick Walsh
+- id: paul-de-grauwe
+  name: Paul De Grauwe
+- id: paul-dietschy
+  name: Paul Dietschy
 - id: paul-hubert
   name: Paul Hubert
 - id: paul-malliet
   name: Paul Malliet
 - id: paul-reimers
   name: Paul Reimers
+- id: paul-van-den-noord
+  name: Paul van den Noord
+- id: paula-villa
+  name: Paula Villa
 - id: pauline-portefaix
   name: Pauline Portefaix
 - id: pauline-wibaux
@@ -590,56 +1304,120 @@
   name: Penelope Gelman
 - id: pervenche-beres
   name: Pervenche Berès
+- id: peter-a-diamond
+  name: Peter A. Diamond
+- id: peter-hohlfeld
+  name: Peter Hohlfeld
+- id: peter-howitt
+  name: Peter Howitt
 - id: philipp-harting
   name: Philipp Harting
+- id: philipp-robinson-rossner
+  name: Philipp Robinson Rössner
 - id: philippe-aghion
   name: Philippe Aghion
+- id: philippe-martin
+  name: Philippe Martin
+- id: philippe-pochet
+  name: Philippe Pochet
+- id: philippe-quirion
+  name: Philippe Quirion
+- id: philippe-waechter
+  name: Philippe Waechter
 - id: philippe-weil
   name: Philippe Weil
 - id: phurichai-rungcharoenkitkul
   name: Phurichai Rungcharoenkitkul
+- id: pier-carlo-padoan
+  name: Pier Carlo Padoan
+- id: pier-paolo-saviotti
+  name: Pier Paolo Saviotti
 - id: pierluigi-murro
   name: Pierluigi Murro
 - id: pierre-alain-pionnier
   name: Pierre-Alain Pionnier
 - id: pierre-aldama
   name: Pierre Aldama
+- id: pierre-boulanger
+  name: Pierre Boulanger
+- id: pierre-brechon
+  name: Pierre Bréchon
 - id: pierre-cotterlaz
   name: Pierre Cotterlaz
+- id: pierre-courtioux
+  name: Pierre Courtioux
+- id: pierre-devolder
+  name: Pierre Devolder
+- id: pierre-girard
+  name: Pierre Girard
 - id: pierre-haroche
   name: Pierre Haroche
 - id: pierre-madec
   name: Pierre Madec
+- id: pierre-sicsic
+  name: Pierre Sicsic
+- id: pierre-yves-henin
+  name: Pierre-Yves Hénin
 - id: pietro-peretto
   name: Pietro Peretto
   aliases: [Pietro F. Peretto]
+- id: pilar-gonzalez
+  name: Pilar González
 - id: piotr-stanek
   name: Piotr Stanek
+- id: prince-hikouatcha
+  name: Prince Hikouatcha
+- id: quamrul-ashraf
+  name: Quamrul Ashraf
+- id: quentin-bustarret
+  name: Quentin Bustarret
+- id: quentin-perrier
+  name: Quentin Perrier
+- id: ragnhild-hutchinson
+  name: Ragnhild Hutchinson
 - id: raoul-minetti
   name: Raoul Minetti
 - id: raphael-chiappini
   name: Raphaël Chiappini
 - id: raul-sampognaro
   name: Raul Sampognaro
+- id: ray-barrell
+  name: Ray Barrell
 - id: reguina-hatzipetrou-andronikou
   name: Reguina Hatzipetrou-Andronikou
+- id: rejane-senac
+  name: Réjane Sénac
 - id: remi-odry
   name: Rémi Odry
+- id: remy-lecat
+  name: Rémy Lecat
+- id: rene-guy-omenguele
+  name: René Guy Omenguele
 - id: ricardo-pinois
   name: Ricardo Pinois
 - id: riccardo-degasperi
   name: Riccardo Degasperi
 - id: richard-balme
   name: Richard Balme
+- id: richard-duhautois
+  name: Richard Duhautois
 - id: richard-freeman
   name: Richard Freeman
   aliases: [Richard B. Freeman]
+- id: richard-robb
+  name: Richard Robb
 - id: robert-anderton
   name: Robert Anderton
 - id: robert-boyer
   name: Robert Boyer
+- id: robert-reynard
+  name: Robert Reynard
 - id: roberto-tamborini
   name: Roberto Tamborini
+- id: rodolphe-dos-santos-ferreira
+  name: Rodolphe Dos Santos Ferreira
+- id: roger-rabier
+  name: Roger Rabier
 - id: rory-mullen
   name: Rory Mullen
 - id: rose-portier
@@ -647,8 +1425,12 @@
 - id: sabine-le-bayon
   name: Sabine Le Bayon
   aliases: [Sabine Lebayon]
+- id: sabrina-khanniche
+  name: Sabrina Khanniche
 - id: sacha-henet
   name: Sacha Henet
+- id: samuel-maxime-coly
+  name: Samuel Maxime Coly
 - id: sandra-daudignon
   name: Sandra Daudignon
 - id: sandra-fronteau
@@ -657,20 +1439,44 @@
   name: Sandrine Jacob Leal
 - id: sandrine-levasseur
   name: Sandrine Levasseur
+- id: sara-bertin
+  name: Sara Bertin
+- id: sarah-godar
+  name: Sarah Godar
 - id: sarah-guillou
   name: Sarah Guillou
+- id: sarah-le-duigou
+  name: Sarah Le Duigou
 - id: sebastien-bock
   name: Sébastien Bock
+- id: sebastien-jean
+  name: Sébastien Jean
+- id: sebastien-postic
+  name: Sébastien Postic
 - id: sebastien-villemot
   name: Sébastien Villemot
+- id: selma-bendjaballah
+  name: Selma Bendjaballah
 - id: seminaire-ofce-cevipof
   name: Séminaire OFCE / CEVIPOF
 - id: seokki-simon-hong
   name: Seokki Simon Hong
+- id: sepp-zuckerstatter
+  name: Sepp Zuckerstätter
 - id: serena-ionta
   name: Serena Ionta
 - id: severin-reissl
   name: Severin Reissl
+- id: severine-lemiere
+  name: Séverine Lemière
+- id: signe-dahl
+  name: Signe Dahl
+- id: signe-hansen
+  name: Signe Hansen
+- id: silke-tober
+  name: Silke Tober
+- id: silvano-cincotti
+  name: Silvano Cincotti
 - id: silvia-marzagalli
   name: Silvia Marzagalli
 - id: silvia-miranda-agrippino
@@ -681,74 +1487,170 @@
   name: Simon Bunel
 - id: simon-lapointe
   name: Simon Lapointe
+- id: simona-de-lauretis
+  name: Simona de Lauretis
+- id: simone-landini
+  name: Simone Landini
+- id: solal-chardon-boucaud
+  name: Solal Chardon-Boucaud
+- id: solene-metayer
+  name: Solène Metayer
 - id: sorana-toma
   name: Sorana Toma
+- id: stefania-tomasini
+  name: Stefania Tomasini
 - id: stefano-battiston
   name: Stefano Battiston
+- id: stefano-d-ottavi
+  name: Stefano D'Ottavi
+- id: stefano-palombarini
+  name: Stefano Palombarini
 - id: stefano-schiavo
   name: Stefano Schiavo
+- id: stephan-kampelmann
+  name: Stephan Kampelmann
+- id: stephan-schulmeister
+  name: Stephan Schulmeister
 - id: stephane-auray
   name: Stéphane Auray
+- id: stephane-becuwe
+  name: Stéphane Becuwe
 - id: stephane-dupraz
   name: Stéphane Dupraz
+- id: stephane-hallegatte
+  name: Stéphane Hallegatte
+- id: stephane-hamayon
+  name: Stéphane Hamayon
+- id: stephane-mottet
+  name: Stéphane Mottet
 - id: stephane-rossignol
   name: Stéphane Rossignol
+- id: stephanie-novak
+  name: Stéphanie Novak
 - id: stephen-bazen
   name: Stephen Bazen
 - id: sylvain-barde
   name: Sylvain Barde
+- id: sylvie-octobre
+  name: Sylvie Octobre
+- id: szymon-kazusek
+  name: Szymon Kazusek
 - id: tan-tran
   name: Tan Tran
 - id: tania-treibich
   name: Tania Treibich
+- id: tarmo-valkonen
+  name: Tarmo Valkonen
+- id: thea-nissen
+  name: Thea Nissen
 - id: thierry-kirat
   name: Thierry Kirat
 - id: thierry-madies
   name: Thierry Madiès
 - id: thierry-pouch
   name: Thierry Pouch
+- id: thierry-salomon
+  name: Thierry Salomon
+- id: thomas-dallery
+  name: Thomas Dallery
 - id: thomas-grebel
   name: Thomas Grebel
 - id: thomas-grjebine
   name: Thomas Grjebine
 - id: thomas-hasenzagl
   name: Thomas Hasenzagl
+- id: thomas-j-sargent
+  name: Thomas J. Sargent
+- id: thomas-letz
+  name: Thomas Letz
+- id: thomas-melonio
+  name: Thomas Mélonio
 - id: thomas-pastore
   name: Thomas Pastore
+- id: thomas-piketty
+  name: Thomas Piketty
+- id: thomas-reverdy
+  name: Thomas Reverdy
+- id: thomas-theobald
+  name: Thomas Theobald
+- id: tiziana-assenza
+  name: Tiziana Assenza
 - id: tjasa-bjedov
   name: Tjaša Bjedov
 - id: tom-bauler
   name: Tom Bauler
 - id: tomas-balint
   name: Tomas Balint
+- id: tommaso-ciarli
+  name: Tommaso Ciarli
 - id: tommaso-faccio
   name: Tommaso Faccio
 - id: tommaso-ferraresi
   name: Tommaso Ferraresi
 - id: torben-schubert
   name: Torben Schubert
+- id: tristan-guesdon
+  name: Tristan Guesdon
+- id: tsvetomira-tsenova
+  name: Tsvetomira Tsenova
+- id: ulrich-pfister
+  name: Ulrich Pfister
+- id: urban-sila
+  name: Urban Sila
+- id: valentin-dillies
+  name: Valentin Dillies
 - id: valentin-laprie
   name: Valentin Laprie
+- id: valerie-deldreve
+  name: Valérie Deldrève
 - id: valerie-mignon
   name: Valérie Mignon
 - id: vasco-botelho
   name: Vasco Botelho
+- id: vesa-vihriala
+  name: Vesa Vihriälä
 - id: victor-coutolleau
   name: Victor Coutolleau
+- id: vincent-aurez
+  name: Vincent Aurez
 - id: vincent-aussilloux
   name: Vincent Aussilloux
+- id: vincent-bignon
+  name: Vincent Bignon
 - id: vincent-charlet
   name: Vincent Charlet
+- id: vincent-chatellier
+  name: Vincent Chatellier
+- id: vincent-dortet-bernadet
+  name: Vincent Dortet-Bernadet
+- id: vincent-duwicquet
+  name: Vincent Duwicquet
 - id: vincent-touze
   name: Vincent Touzé
 - id: vincent-vicard
   name: Vincent Vicard
+- id: vincent-viguie
+  name: Vincent Viguié
 - id: violaine-faubert
   name: Violaine Faubert
+- id: virgile-chassagnon
+  name: Virgile Chassagnon
+- id: virginie-coudert
+  name: Virginie Coudert
+- id: vivian-depoues
+  name: Vivian Dépoues
+- id: vivien-levy-garboua
+  name: Vivien Levy-Garboua
+- id: vivien-roussez
+  name: Vivien Roussez
+- id: werner-scheltjens
+  name: Werner Scheltjens
 - id: whelsy-boungou
   name: Whelsy Boungou
 - id: willi-semmler
   name: Willi Semmler
+- id: wladimir-andreff
+  name: Wladimir Andreff
 - id: xavier-jaravel
   name: Xavier Jaravel
 - id: xavier-joutard
@@ -758,10 +1660,22 @@
 - id: xavier-timbeau
   name: Xavier Timbeau
   orcid: "0000-0002-6198-5953"
+- id: yannick-l-horty
+  name: Yannick L'Horty
+- id: yannick-prada
+  name: Yannick Prada
+- id: yaovi-selom-agbetonyo
+  name: Yaovi Sélom Agbetonyo
 - id: yasser-yeddir-tamsamani
   name: Yasser Yeddir-Tamsamani
 - id: ylane-gillet
   name: Ylane Gillet
+- id: yolanda-pena-boquete
+  name: Yolanda Peña-Boquete
+- id: yu-zheng
+  name: Yu Zheng
+- id: yuemei-ji
+  name: Yuemei Ji
 - id: zakaria-babutsidze
   name: Zakaria Babutsidze
 - id: zijie-wang
