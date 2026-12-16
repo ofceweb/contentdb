@@ -38,6 +38,8 @@
   name: Amir Sani
 - id: amrita-saha
   name: Amrita Saha
+- id: ana-fernandes
+  name: Ana Fernandes
 - id: andre-masson
   name: André Masson
 - id: andrea-mazzocchetti
@@ -107,6 +109,8 @@
   name: Benoit Williatte
 - id: bertrand-garbinti
   name: Bertrand Garbinti
+- id: bob-rijkers
+  name: Bob Rijkers
 - id: bruno-bjai
   name: Bruno Bjai
 - id: bruno-coquet
@@ -149,12 +153,16 @@
   name: Claudio Barbieri
 - id: clemence-briodeau
   name: Clémence Briodeau
+- id: clement-anne
+  name: Clément Anne
 - id: clement-jaubertie
   name: Clément Jaubertie
 - id: come-poirier
   name: Côme Poirier
 - id: cyrielle-gaglio
   name: Cyrielle Gaglio
+- id: cyril-chalendard
+  name: Cyril Chalendard
 - id: cyril-jayet
   name: Cyril Jayet
 - id: damien-dussaux
