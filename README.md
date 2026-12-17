@@ -177,7 +177,7 @@ regions:
 |---|---|---|
 | `themes` | `fr` | Obligatoire. Le libellé français du thème. |
 | `themes` | `en` | Obligatoire. Le libellé anglais du thème. Il peut être égal au libellé français (« Agriculture »). |
-| `regions` | `code` | Obligatoire. Le code que l'auteur écrit dans `region` : minuscules sans accents, lettres, chiffres et tirets, en commençant par une lettre (`fr`, `eu`, `world`). |
+| `regions` | `code` | Obligatoire. Le code que l'auteur écrit dans `zone` (en-tête d'un document) ou dans `region` (manifeste JSON) : minuscules sans accents, lettres, chiffres et tirets, en commençant par une lettre (`fr`, `eu`, `world`). |
 | `regions` | `fr`, `en` | Obligatoires. Les libellés de la zone, pour l'affichage. |
 
 Aucun autre champ n'est admis. Le format complet est le schéma [`classement-1.0.json`](https://raw.githubusercontent.com/ofceweb/ofceweb/main/inst/schema/classement-1.0.json) du package `ofceweb`. Les auteurs trouvent la marche à suivre dans l'article « Classer un contenu » d'`ofceweb`.
