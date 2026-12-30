@@ -19,10 +19,10 @@
 # et d'accueil en anglais. Seules ces deux pages sont reprises : un billet
 # retiré de la base ne revient pas par le sitemap du blog.
 - name: blog
-  url: https://ife.eco/ofce/blog2024/sitemap.xml
+  url: https://ife.eco/blog/sitemap.xml
   pages:
-    - https://ife.eco/ofce/blog2024/about.html
-    - https://ife.eco/ofce/blog2024/index.en.html
+    - https://ife.eco/blog/about.html
+    - https://ife.eco/blog/en/
 
 - name: nowcast
   url: https://ife.eco/ofce/nowcast/sitemap.xml
