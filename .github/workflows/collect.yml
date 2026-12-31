@@ -65,8 +65,12 @@ jobs:
       # et écrit publish/contents.json. Échoue, sans rien écrire, si la base en
       # ligne ne répond pas ou est illisible : la base en ligne reste alors
       # inchangée. Écrit aussi collect-report.json, hors du dossier publié, lu
-      # par l'étape « Rapport de collecte ».
+      # par l'étape « Rapport de collecte ». Prend 3 à 4 minutes. La limite
+      # évite qu'un hébergement qui ne répond plus la fasse durer des heures et
+      # bloque les passages suivants ; elle porte sur l'étape, pour que le
+      # rapport signale quand même la base non publiée.
       - name: Collecter la base
+        timeout-minutes: 20
         env:
           CONTENTS_URL: ${{ vars.CONTENTS_URL }}
         run: |

@@ -256,6 +256,8 @@ Ne créez pas d'autre issue à l'étiquette `rapport-de-collecte` : la collecte 
 
 Un passage échoue (croix rouge, e-mail de GitHub à l'auteur du push) seulement quand la base n'a pas pu être publiée. La base en ligne reste alors inchangée, et le passage suivant reprend tout. L'échec est aussi signalé dans l'issue du rapport, avec le lien du passage, une seule fois tant qu'il dure. Une sauvegarde ou un sitemap en échec, eux, ne font pas échouer le passage : la base est publiée, et seule l'issue du rapport les signale.
 
+La collecte s'arrête au bout de 20 minutes, alors qu'elle en prend 3 à 4. Quand l'hébergement ne répond plus, elle attendrait sinon chaque manifeste jusqu'à 30 secondes, et bloquerait les passages suivants pendant des heures.
+
 Si le passage échoue avant même que R et `ofceweb` soient installés (réglage manquant, installation en échec), l'étape « Signaler un échec avant le rapport » ajoute à l'issue un commentaire « Passage échoué avant le rapport », lui aussi une seule fois tant que l'échec dure.
 
 Si seule la mise à jour de l'issue échoue (API GitHub indisponible), le passage est en échec avec le message « Rapport de collecte non mis à jour… La base n'est pas en cause » : la base a bien été publiée, et le passage suivant rattrape le rapport, y compris le commentaire et son e-mail s'ils n'étaient pas partis.
